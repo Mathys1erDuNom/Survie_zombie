@@ -72,3 +72,10 @@ async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
     await channel.send("pong")
 
+
+
+
+
+####### Lancement bot
+if __name__ == "__main__":
+    bot.run(TOKEN)
