@@ -82,7 +82,7 @@ def creation_stat():
         """)
     cur.execute("""
         CREATE TABLE IF NOT EXISTS STATS (
-            user_id INT PRIMARY KEY,
+            user_id TEXT PRIMARY KEY,
             pv INT,
             energy INT,
             force INT
@@ -104,6 +104,7 @@ def creation_perso(id_user):
         VALUES (%s, %s, %s, %s)
         """, (id_user, 100, 50, 10))
     conn.commit()
+
 
 #////////////// GET //////////////
 
