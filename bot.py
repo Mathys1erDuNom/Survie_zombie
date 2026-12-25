@@ -224,10 +224,7 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(f"Nombre de villes : {len(villes)}")
-    print(type(villes))
-    print(villes)
-    file = discord.File(BASE_DIR / "images" / "image.png", filename="image.png")
+    file = discord.File(BASE_DIR / trouve_image("Raccoun", "Armurerie", "Accueil"), filename="image.png")
     # Image en haut
     embed.set_image(url="attachment://image.png")
     # Ville , Batiment, Piece
