@@ -138,8 +138,9 @@ async def creation(ctx: commands.Context):
 
 @bot.command()
 async def stat(ctx: commands.Context):
-    print(ctx.author.id)
+    
     print(get_stats(ctx.author.id))
+    print(type(get_stats(ctx.author.id)))
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
