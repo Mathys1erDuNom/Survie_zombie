@@ -48,7 +48,13 @@ async def on_ready():
 def creation_stats():
     conn = get_connection()
     cur = conn.cursor()
-    cur.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT)")
+    cur.execute("""
+            CREATE TABLE stats
+            id INT PRIMARY KEY,
+            pv INT, 
+            energy INT
+            
+    """)
     conn.commit()
 """
 CREATE TABLE utilisateurs (
@@ -98,7 +104,6 @@ def get_cursor():
 @bot.command()
 async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
-    creation_stats()
     await channel.send("pong")
 
 
