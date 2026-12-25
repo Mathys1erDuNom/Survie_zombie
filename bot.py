@@ -139,9 +139,6 @@ async def creation(ctx: commands.Context):
 @bot.command()
 async def stat(ctx: commands.Context):
     
-    print(get_stats(ctx.author.id))
-    print(type(get_stats(ctx.author.id)))
-    print(len(get_stats(ctx.author.id)))
 
     nom_stat = ("PV", "Energie", "Force")
     embed=discord.Embed(
@@ -149,7 +146,7 @@ async def stat(ctx: commands.Context):
         color=discord.Color.red()
     )
     
-    embed.add_field(name=nom_stat[1], value="lll", inline=True)
+    #embed.add_field(name=nom_stat[1], value="lll", inline=True)
     await ctx.send(embed=embed)
 
 
