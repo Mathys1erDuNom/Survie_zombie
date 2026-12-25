@@ -4,6 +4,7 @@ import psycopg2
 from discord.ext import commands
 from dotenv import load_dotenv
 
+from monde import Piece
 
 # /////////////////////////////////////////////
 # ////////////// PREPARATION BOT //////////////
@@ -138,8 +139,6 @@ async def creation(ctx: commands.Context):
 
 @bot.command()
 async def stat(ctx: commands.Context):
-    
-
     nom_stat = ("PV", "Energie", "Force")
     statistique = get_stats(ctx.author.id)
     print(nom_stat[0])
@@ -148,6 +147,7 @@ async def stat(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
+    print(reception.nom)
     for i in range(0, 3):
     
         embed.add_field(name=nom_stat[i], value=statistique[i+1], inline=True)
@@ -156,7 +156,11 @@ async def stat(ctx: commands.Context):
 
 
 
-
+reception = Piece(
+    "Réception",
+    ["parler", "payer"],
+    ["client_arrive"]
+)
 
 # ///////////////////////////////////////
 # ////////////// LANCEMENT //////////////
