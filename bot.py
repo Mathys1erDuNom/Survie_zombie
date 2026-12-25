@@ -39,6 +39,7 @@ async def on_ready():
     if channel is None:
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
+    creationBDD()
     await channel.send("bonjour")
 
 
@@ -50,13 +51,17 @@ def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        CREATE TABLE STATS (
+        CREATE TABLE IF NOT EXISTS STATS (
             id INT,
             pv INT,
             energy INT
         )
     """)
     conn.commit()
+
+
+def creationBDD():
+    creation_stat()
     
 #cursor.execute("CREATE TABLE #ExecDemo (Name NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
 # ///////////////////////////////////////
