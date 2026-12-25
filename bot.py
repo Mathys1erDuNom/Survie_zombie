@@ -169,6 +169,7 @@ def trouve_image(p):
     for i, x in enumerate(villes):
         for y, bat in enumerate(x.batiments):
             for u, piec in enumerate(bat.pieces):
+                print(type(p))
                 print(piec.nom)
                 
             
