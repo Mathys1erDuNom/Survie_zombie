@@ -142,7 +142,10 @@ async def stat(ctx: commands.Context):
 
     nom_stat = ("PV", "Energie", "Force")
     statistique = get_stats(ctx.author.id)
-    print(len(statistique))
+    print(statistique)
+    print(type(statistique))
+    mon_tuple = ("Mathys", 20, "Brest")
+    print(len(mon_tuple))  # 3
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
