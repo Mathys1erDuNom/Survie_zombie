@@ -142,16 +142,14 @@ async def stat(ctx: commands.Context):
 
     nom_stat = ("PV", "Energie", "Force")
     statistique = get_stats(ctx.author.id)
-    print(statistique)
-    print(type(statistique))
-    mon_tuple = ("Mathys", 20, "Brest")
-    print(len(mon_tuple))  # 3
+
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
     )
+    for i in range(0, len(statistique)):
     
-    #embed.add_field(name=nom_stat[1], value="lll", inline=True)
+        embed.add_field(name=nom_stat[i], value=statistique[i], inline=True)
     await ctx.send(embed=embed)
 
 
