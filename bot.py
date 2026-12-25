@@ -147,20 +147,14 @@ async def stat(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(reception.nom)
     for i in range(0, 3):
     
-        embed.add_field(name=nom_stat[i], value=statistique[i], inline=True)
+        embed.add_field(name=nom_stat[i], value=statistique[i+1], inline=True)
     await ctx.send(embed=embed)
 
 
 
 
-reception = Piece(
-    "Réception",
-    ["parler", "payer"],
-    ["client_arrive"]
-)
 
 # ///////////////////////////////////////
 # ////////////// LANCEMENT //////////////
