@@ -43,6 +43,40 @@ async def on_ready():
 
 
 # ///////////////////////////////////////
+# ////////////// CREATION BDD //////////////
+# ///////////////////////////////////////
+def creation_stats():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+            CREATE TABLE stats
+            id INT PRIMARY KEY,
+            pv INT, 
+            energy INT
+            
+    """)
+    conn.commit()
+"""
+CREATE TABLE utilisateurs (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    date_inscription DATE DEFAULT CURRENT_DATE,
+    solde DECIMAL(10, 2) DEFAULT 0.00
+);
+"""
+
+
+# ///////////////////////////////////////
+# ////////////// VARIABLE //////////////
+# ///////////////////////////////////////
+
+
+
+
+
+# ///////////////////////////////////////
 # ////////////// FONCTIONS //////////////
 # ///////////////////////////////////////
 
@@ -77,5 +111,3 @@ async def ping(ctx: commands.Context):
 
 
 ####### Lancement bot
-if __name__ == "__main__":
-    bot.run(TOKEN)
