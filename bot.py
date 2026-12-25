@@ -163,6 +163,11 @@ def get_localisation(id):
     row = cur.fetchone()
     return row
 
+#////////////// Trouve image piece //////////////
+def trouve_image():
+   
+    return 0
+
 #////////////// Se Déplacer //////////////
 
 def bouge(id_user):
@@ -206,7 +211,7 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(position[3].image)
+    print(len(villes))
     file = discord.File(BASE_DIR / "images" / "image.png", filename="image.png")
     # Image en haut
     embed.set_image(url="attachment://image.png")
