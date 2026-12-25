@@ -44,47 +44,6 @@ async def on_ready():
 
 
 # ///////////////////////////////////////
-# ////////////// CREATION BDD //////////////
-# ///////////////////////////////////////
-
-def creation_stat():
-    conn = get_connection()
-    cur = conn.cursor()
-    # Temporaire
-    #cur.execute("""
-    #        DROP TABLE STATS
-    #    """)
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS STATS (
-            user_id TEXT PRIMARY KEY,
-            pv INT,
-            energy INT,
-            force INT
-        )
-    """)
-    conn.commit()
-
-#cur.execute("""
-  #  INSERT INTO STATS (user_id, pv, energy, force)
- #   VALUES (%s, %s, %s, %s)
-#""", (user_id, 100, 50, 10))
-
-def creation_perso(id_user):
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute("""
-        INSERT INTO STATS (user_id, pv, energy, force)
-        VALUES (%s, %s, %s, %s)
-        """, (id_user, 100, 50, 10))
-    conn.commit()
-
-
-conn.commit()
-def creationBDD():
-    creation_stat()
-    
-#cursor.execute("CREATE TABLE #ExecDemo (Name NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
-# ///////////////////////////////////////
 # ////////////// VARIABLE //////////////
 # ///////////////////////////////////////
 
@@ -109,8 +68,53 @@ def get_connection():
 def get_cursor():
     """Retourne le curseur centralisé."""
     return get_connection().cursor()
-#########################
 
+
+# ////////////// CREATION BDD //////////////
+
+
+def creation_stat():
+    conn = get_connection()
+    cur = conn.cursor()
+    # Temporaire
+    #cur.execute("""
+    #        DROP TABLE STATS
+    #    """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS STATS (
+            user_id TEXT PRIMARY KEY,
+            pv INT,
+            energy INT,
+            force INT
+        )
+    """)
+    conn.commit()
+
+
+
+def creationBDD():
+    creation_stat()
+
+def creation_perso(id_user):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        INSERT INTO STATS (user_id, pv, energy, force)
+        VALUES (%s, %s, %s, %s)
+        """, (id_user, 100, 50, 10))
+    conn.commit()
+
+#////////////// GET //////////////
+
+# Récupère les stats d'un user
+def get_stats(id):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT * FROM stats WHERE user_id=%s
+    """, (id,))
+    row = cur.fetchone()
+    return row
 
 
 # ///////////////////////////////////////
@@ -128,6 +132,23 @@ async def creation(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
     creation_perso(ctx.author.id)
     await channel.send("Personnage crée")
+
+
+@bot.command()
+async def stat(ctx: commands.Context):
+
+    statistique = get_stats(ctx.author.id)
+    embed=discord.Embed(
+        title="Stats",
+        color=discord.Color.red()
+    )
+    print(statistique)
+    print("test boucle")
+    for i in statistique:
+        embed.add_field(name="PV", value=statistique[i], inline=True)
+    await ctx.send(embed=embed)
+
+
 
 
 
