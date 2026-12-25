@@ -148,7 +148,7 @@ async def stat(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    for i in range(0, 4):
+    for i in range(0, 3):
     
         embed.add_field(name=nom_stat[i], value="test", inline=True)
     await ctx.send(embed=embed)
