@@ -141,6 +141,8 @@ async def stat(ctx: commands.Context):
     
     print(get_stats(ctx.author.id))
     print(type(get_stats(ctx.author.id)))
+    print(len(get_stats(ctx.author.id)))
+    
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
