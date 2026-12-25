@@ -145,8 +145,8 @@ async def stat(ctx: commands.Context):
     )
     print(statistique)
     print("test boucle")
-    for i in statistique:
-        embed.add_field(name="PV", value=statistique[i], inline=True)
+
+    embed.add_field(name="PV", value="lll", inline=True)
     await ctx.send(embed=embed)
 
 
