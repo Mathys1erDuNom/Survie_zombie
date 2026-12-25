@@ -142,6 +142,15 @@ def creation_localisation(id_user, ville, batiment, piece):
         """, (id_user, ville, batiment, piece))
     conn.commit()
 
+def modification_localisation(id_user, ville, batiment, piece):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        INSERT INTO LOCALISATION (user_id, ville, batiment, piece)
+        VALUES (%s, %s, %s, %s)
+        """, (id_user, ville, batiment, piece))
+    conn.commit()
+
 #////////////// GET //////////////
 
 # Récupère les stats d'un user
