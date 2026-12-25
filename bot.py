@@ -225,8 +225,7 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(position)
-    adresse = Path(trouve_image("Raccoun", "Armurerie", "Accueil"))
+    adresse = Path(trouve_image(position[1], position[2], position[3]))
 
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
