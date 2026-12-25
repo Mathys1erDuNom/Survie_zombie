@@ -84,7 +84,7 @@ def creation_stat():
         CREATE TABLE IF NOT EXISTS STATS (
             user_id TEXT PRIMARY KEY,
             pv INT,
-            energy INT,
+            energie INT,
             force INT
         )
     """)
@@ -142,12 +142,14 @@ async def stat(ctx: commands.Context):
     print(get_stats(ctx.author.id))
     print(type(get_stats(ctx.author.id)))
     print(len(get_stats(ctx.author.id)))
-    
+
+    nom_stat = ("PV", "Energie", "Force")
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
     )
-    embed.add_field(name="PV", value="lll", inline=True)
+    
+    embed.add_field(name=nom_stat[1], value="lll", inline=True)
     await ctx.send(embed=embed)
 
 
