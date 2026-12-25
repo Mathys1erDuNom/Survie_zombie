@@ -248,6 +248,7 @@ async def localisation(ctx: commands.Context):
     # retourne image + ligne
     await ctx.send(file=file, embed=embed)
 
+#/images/Mairie/Hall/hall_mairie.png
 
 
 
