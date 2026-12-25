@@ -43,7 +43,7 @@ class Ville:
 listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer",0,  1200)]
 listes_evenements = [Event("Apparition Zombie", "k"), Event("Attaque d'un brigand", "k")]
 
-liste_piece_armurerie_raccoun = [Piece("Accueil","image/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "image/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
+liste_piece_armurerie_raccoun = [Piece("Accueil","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
 liste_piece_maire_raccoun = [Piece("Hall", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 
 batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
@@ -52,7 +52,6 @@ ville_raccoun = Ville("Raccoun", batiments_raccoun, 1)
 
 villes = []
 villes.append(ville_raccoun)
-
 
 
 
