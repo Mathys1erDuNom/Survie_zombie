@@ -46,7 +46,7 @@ liste_piece_maire_raccoun = [Piece("Hall", listes_actions, listes_evenements ), 
 
 batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
 
-ville_raccoun = Ville("Raccoun", batiments_raccoun)
+ville_raccoun = Ville("Raccoun", batiments_raccoun, 1)
 
 
 
