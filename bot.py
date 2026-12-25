@@ -51,9 +51,9 @@ def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
     # Temporaire
-    cur.execute("""
-            DROP TABLE STATS
-        """)
+    #cur.execute("""
+    #        DROP TABLE STATS
+    #    """)
     cur.execute("""
         CREATE TABLE IF NOT EXISTS STATS (
             user_id TEXT PRIMARY KEY,
@@ -64,7 +64,22 @@ def creation_stat():
     """)
     conn.commit()
 
+#cur.execute("""
+  #  INSERT INTO STATS (user_id, pv, energy, force)
+ #   VALUES (%s, %s, %s, %s)
+#""", (user_id, 100, 50, 10))
 
+def creation_perso(id_user):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        INSERT INTO STATS (user_id, pv, energy, force)
+        VALUES (%s, %s, %s, %s)
+        """, (id_user, 100, 50, 10))
+    conn.commit()
+
+
+conn.commit()
 def creationBDD():
     creation_stat()
     
@@ -108,6 +123,11 @@ async def ping(ctx: commands.Context):
     creation_stat()
     await channel.send("pong")
 
+@bot.command()
+async def creation(ctx: commands.Context):
+    channel = bot.get_channel(CHANNEL_ID)
+    creation_perso(ctx.author.id)
+    await channel.send("Personnage crée")
 
 
 
