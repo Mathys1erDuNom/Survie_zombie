@@ -39,7 +39,6 @@ async def on_ready():
     if channel is None:
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
-    creation_stats()
     await channel.send("bonjour")
 
 
@@ -49,13 +48,7 @@ async def on_ready():
 def creation_stats():
     conn = get_connection()
     cur = conn.cursor()
-    cur.execute("""
-            CREATE TABLE stats
-            id INT PRIMARY KEY,
-            pv INT, 
-            energy INT
-            
-    """)
+    cur.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT)")
     conn.commit()
 """
 CREATE TABLE utilisateurs (
@@ -105,6 +98,7 @@ def get_cursor():
 @bot.command()
 async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
+    creation_stats()
     await channel.send("pong")
 
 
