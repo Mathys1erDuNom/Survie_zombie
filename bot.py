@@ -245,7 +245,7 @@ async def localisation(ctx: commands.Context):
     # Ville , Batiment, Piece
     for i in range(0, 3):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
-
+    # retourne image + ligne
     await ctx.send(file=file, embed=embed)
 
 
