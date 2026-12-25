@@ -4,7 +4,7 @@ import psycopg2
 from discord.ext import commands
 from dotenv import load_dotenv
 
-from monde import Piece, Batiment, Ville, Action, Event
+from monde import Piece, Batiment, Ville, Action, Event, villes
 
 # /////////////////////////////////////////////
 # ////////////// PREPARATION BOT //////////////
@@ -111,7 +111,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall")
+    #creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall")
 
 
 def creation_perso(id_user):

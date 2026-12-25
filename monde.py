@@ -48,6 +48,9 @@ batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batim
 
 ville_raccoun = Ville("Raccoun", batiments_raccoun, 1)
 
+villes = []
+villes.append(ville_raccoun)
+
 
 
 
