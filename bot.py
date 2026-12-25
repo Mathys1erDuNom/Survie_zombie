@@ -39,6 +39,7 @@ async def on_ready():
     if channel is None:
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
+    creation_stats()
     await channel.send("bonjour")
 
 
