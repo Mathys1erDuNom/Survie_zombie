@@ -94,7 +94,7 @@ def creation_stat():
 
 def creationBDD():
     creation_stat()
-    creation_perso()
+
 
 def creation_perso(id_user):
     conn = get_connection()
