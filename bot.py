@@ -100,6 +100,7 @@ def creation_stat():
         )
     """)
     conn.commit()
+    cur.close()
 
 #### Creation localisation
 def creation_table_localisation():
@@ -113,7 +114,8 @@ def creation_table_localisation():
             piece TEXT
         )
     """)
-    conn.commit()    
+    conn.commit()   
+    cur.close() 
 
 
 
@@ -132,6 +134,7 @@ def creation_perso(id_user):
         VALUES (%s, %s, %s, %s)
         """, (id_user, 100, 50, 10))
     conn.commit()
+    cur.close()
 
 def creation_localisation(id_user, ville, batiment, piece):
     conn = get_connection()
@@ -141,14 +144,17 @@ def creation_localisation(id_user, ville, batiment, piece):
         VALUES (%s, %s, %s, %s)
         """, (id_user, ville, batiment, piece))
     conn.commit()
+    cur.close()
 
+# modification
 def modification_localisation(id_user, bat, piec):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
         UPDATE LOCALISATION SET batiment = %s, piece=%s WHERE user_id=%s
-        """, (bat, piec, id_user,))
+        """, (bat, piec, str(id_user),))
     conn.commit()
+    cur.close()
 # UPDATE films SET genre = 'Dramatique' WHERE genre = 'Drame';
 #////////////// GET //////////////
 
@@ -161,7 +167,9 @@ def get_stats(id):
         SELECT * FROM stats WHERE user_id=%s
     """, (id,))
     row = cur.fetchone()
+    cur.close()
     return row
+
 
 # Récupère la localisation d'un joueur
 def get_localisation(id):
@@ -172,6 +180,7 @@ def get_localisation(id):
         SELECT * FROM localisation WHERE user_id=%s
     """, (id,))
     row = cur.fetchone()
+    cur.close()
     return row
 
 #////////////// Trouve image piece //////////////
