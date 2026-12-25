@@ -211,7 +211,7 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(len(villes))
+    print(f"Nombre de villes : {len(villes)}")
     print(type(villes))
     print(villes)
     file = discord.File(BASE_DIR / "images" / "image.png", filename="image.png")
