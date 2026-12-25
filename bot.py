@@ -49,7 +49,13 @@ async def on_ready():
 def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
-    cur.execute("CREATE TABLE STATS (NAME NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
+    cur.execute("""
+        CREATE TABLE STATS (
+            id INT,
+            pv INT,
+            energy INT
+        )
+    """)
     conn.commit()
     
 #cursor.execute("CREATE TABLE #ExecDemo (Name NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
