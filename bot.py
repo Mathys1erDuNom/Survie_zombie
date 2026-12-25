@@ -235,10 +235,13 @@ async def localisation(ctx: commands.Context):
         color=discord.Color.red()
     )
     adresse = Path(trouve_image(position[1], position[2], position[3]))
+    chemin = BASE_DIR / adresse
+    print("Chemin :", chemin)
+    print("Existe :", chemin.exists())
 
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
-    embed.set_image(url="attachment://image.png")
+    embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
     for i in range(0, 3):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
