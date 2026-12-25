@@ -171,8 +171,8 @@ def trouve_image(p):
             for u, piec in enumerate(bat.pieces):
                 if p == piec.nom:
                     print("identique")
-                print(type(p))
-                print(type(piec.nom))
+                print(p)
+                print(piec.nom)
                 
             
     
