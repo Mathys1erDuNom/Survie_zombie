@@ -43,8 +43,8 @@ class Ville:
 listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer",0,  1200)]
 listes_evenements = [Event("Apparition Zombie", "k"), Event("Attaque d'un brigand", "k")]
 
-liste_piece_armurerie_raccoun = [Piece("Accueil","images/image.png", listes_actions, listes_evenements ), Piece("Réserve", "images/image.png", listes_actions, listes_evenements )]
-liste_piece_maire_raccoun = [Piece("Hall", "images/test.png", listes_actions, listes_evenements ), Piece("Bureau","images/image.png", listes_actions, listes_evenements )]
+liste_piece_armurerie_raccoun = [Piece("Accueil","image/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "image/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
+liste_piece_maire_raccoun = [Piece("Hall", "images/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 
 batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
 
