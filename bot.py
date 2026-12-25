@@ -98,7 +98,7 @@ def creation_table_localisation():
     cur.execute("""
         CREATE TABLE IF NOT EXISTS LOCALISATION (
             user_id TEXT PRIMARY KEY,
-            ville TEXTE,
+            ville TEXT,
             batiment TEXT,
             piece TEXT
         )
