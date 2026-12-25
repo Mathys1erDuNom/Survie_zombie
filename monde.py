@@ -38,7 +38,7 @@ class Ville:
 # /////////////////////////////////////////////////////
 
 
-listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer", 1200)]
+listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer",0,  1200)]
 listes_evenements = [Event("Apparition Zombie", "/"), Event("Attaque d'un brigand", "/")]
 
 liste_piece_armurerie_raccoun = [Piece("Accueil", listes_actions, listes_evenements ), Piece("Réserve", listes_actions, listes_evenements )]
