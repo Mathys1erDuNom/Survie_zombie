@@ -50,11 +50,16 @@ async def on_ready():
 def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
+    # Temporaire
+    cur.execute("""
+            DROP TABLE STATS
+        """)
     cur.execute("""
         CREATE TABLE IF NOT EXISTS STATS (
-            id INT,
+            user_id TEXT PRIMARY KEY,
             pv INT,
-            energy INT
+            energy INT,
+            force INT
         )
     """)
     conn.commit()
