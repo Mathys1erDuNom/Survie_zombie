@@ -170,7 +170,7 @@ def trouve_image(p):
         for y, bat in enumerate(x.batiments):
             for u, piec in enumerate(bat.pieces):
                 print(type(p))
-                print(piec.nom)
+                print(type(piec.nom))
                 
             
     
