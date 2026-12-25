@@ -2,10 +2,12 @@
 # /////////////////// ARCHITECTURE //////////////////
 # ///////////////////////////////////////////////////
 
+# temps en seconde
 class Action: 
-    def __init__(self, nom, cout_energie):
+    def __init__(self, nom, cout_energie, temps):
         self.nom = nom
         self.cout_energie = cout_energie
+        self.temps=temps
 
 class Event:
     def __init__(self, nom, image):
@@ -17,6 +19,7 @@ class Piece:
         self.nom = nom
         self.actions = actions
         self.evenements = evenements
+    
 
 class Batiment:
     def __init__(self, nom, pieces:list[Piece]):
@@ -35,12 +38,16 @@ class Ville:
 # /////////////////////////////////////////////////////
 
 
-se_battre = Action("Se battre", 30)
-action_chambre = []
-action_chambre.append(se_battre)
+listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer", 1200)]
+listes_evenements = [Event("Apparition Zombie", "/"), Event("Attaque d'un brigand", "/")]
 
-appararition_zombie = Event("zombie apparition", "/")
-event_chambre = []
-event_chambre.append(appararition_zombie)
+liste_piece_armurerie_raccoun = [Piece("Accueil", listes_actions, listes_evenements ), Piece("Réserve", listes_actions, listes_evenements )]
+liste_piece_maire_raccoun = [Piece("Hall", listes_actions, listes_evenements ), Piece("Bureau", listes_actions, listes_evenements )]
 
-chambre = Piece("chambre", action_chambre, event_chambre)
+batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
+
+ville_raccoun = Ville("Raccoun", batiments_raccoun)
+
+
+
+

@@ -41,8 +41,6 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
-    print(chambre.nom)
-    print(chambre.evenements[0].nom)
     await channel.send("bonjour")
 
 
@@ -75,7 +73,7 @@ def get_cursor():
 
 # ////////////// CREATION BDD //////////////
 
-
+#### Creation stats
 def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
@@ -93,10 +91,26 @@ def creation_stat():
     """)
     conn.commit()
 
+#### Creation localisation
+def creation_localisation():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS LOCALISATION (
+            user_id TEXT PRIMARY KEY,
+            ville TEXTE,
+            batiment TEXT,
+            piece TEXT
+        )
+    """)
+    conn.commit()    
+
 
 
 def creationBDD():
+
     creation_stat()
+    creation_localisation()
 
 
 def creation_perso(id_user):
@@ -108,6 +122,14 @@ def creation_perso(id_user):
         """, (id_user, 100, 50, 10))
     conn.commit()
 
+def creation_localisation(id_user, ville, batiment, piece):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        INSERT INTO LOCALISATION (user_id, ville, batiment, piece)
+        VALUES (%s, %s, %s, %s)
+        """, (id_user, ville, batiment, piece))
+    conn.commit()
 
 #////////////// GET //////////////
 
@@ -122,6 +144,21 @@ def get_stats(id):
     row = cur.fetchone()
     return row
 
+# Récupère la localisation d'un joueur
+def get_localisation(id):
+    id = str(id)
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT * FROM localisation WHERE user_id=%s
+    """, (id,))
+    row = cur.fetchone()
+    return row
+
+#////////////// Se Déplacer //////////////
+
+def bouge(id_user):
+    return 0
 
 # ///////////////////////////////////////
 # ////////////// COMMANDES //////////////
@@ -139,19 +176,33 @@ async def creation(ctx: commands.Context):
     await channel.send("Personnage crée")
 
 
+
 @bot.command()
 async def stat(ctx: commands.Context):
     nom_stat = ("PV", "Energie", "Force")
     statistique = get_stats(ctx.author.id)
-
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
     )
     for i in range(0, 3):
-    
         embed.add_field(name=nom_stat[i], value=statistique[i+1], inline=True)
     await ctx.send(embed=embed)
+
+
+@bot.command()
+async def localisation(ctx: commands.Context):
+    nom_localisation = ("Ville", "Batiment", "Piece")
+    position = get_localisation(ctx.author.id)
+    embed=discord.Embed(
+        title="Stats",
+        color=discord.Color.red()
+    )
+    for i in range(0, 3):
+        embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
+    await ctx.send(embed=embed)
+
+
 
 
 
