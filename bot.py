@@ -6,6 +6,11 @@ from dotenv import load_dotenv
 
 from monde import Piece, Batiment, Ville, Action, Event, villes
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
 # /////////////////////////////////////////////
 # ////////////// PREPARATION BOT //////////////
 # /////////////////////////////////////////////
@@ -42,6 +47,8 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
+
+
 
 
 # ///////////////////////////////////////
@@ -199,9 +206,14 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
+    file = discord.File(BASE_DIR / "images" / "image.png", filename="image.png")
+    # Image en haut
+    embed.set_image(url="attachment://image.png")
+    # Ville , Batiment, Piece
     for i in range(0, 3):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
-    await ctx.send(embed=embed)
+
+    await ctx.send(embed=embed, file=file)
 
 
 
