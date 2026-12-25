@@ -124,8 +124,6 @@ def get_stats(id):
 @bot.command()
 async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
-    creation_stat()
-    print(type(ctx.author.id))
     await channel.send("pong")
 
 @bot.command()
@@ -138,14 +136,11 @@ async def creation(ctx: commands.Context):
 @bot.command()
 async def stat(ctx: commands.Context):
 
-    statistique = get_stats(ctx.author.id)
+    print(get_stats(ctx.author.id))
     embed=discord.Embed(
         title="Stats",
         color=discord.Color.red()
     )
-    print(statistique)
-    print("test boucle")
-
     embed.add_field(name="PV", value="lll", inline=True)
     await ctx.send(embed=embed)
 
