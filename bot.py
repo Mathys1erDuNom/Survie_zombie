@@ -46,6 +46,7 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
+    trouve_image()
     await channel.send("bonjour")
 
 
@@ -165,8 +166,12 @@ def get_localisation(id):
 
 #////////////// Trouve image piece //////////////
 def trouve_image():
-   
-    return 0
+    for i, ville in enumerate(villes):
+        for y, batiment in enumerate(villes.batiments):
+            print(batiment.nom)
+            
+    
+  
 
 #////////////// Se Déplacer //////////////
 
