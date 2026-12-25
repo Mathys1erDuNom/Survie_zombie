@@ -165,11 +165,13 @@ def get_localisation(id):
     return row
 
 #////////////// Trouve image piece //////////////
-def trouve_image():
+def trouve_image(v, b, p):
     for i, x in enumerate(villes):
         for y, bat in enumerate(x.batiments):
             for u, piec in enumerate(bat.pieces):
-                print(piec.nom)
+                if p == piec.nom:
+                    print(piec.nom)
+                
             
     
   
