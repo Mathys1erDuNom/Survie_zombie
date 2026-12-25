@@ -94,6 +94,7 @@ def creation_stat():
 
 def creationBDD():
     creation_stat()
+    creation_perso()
 
 def creation_perso(id_user):
     conn = get_connection()
@@ -135,7 +136,7 @@ async def creation(ctx: commands.Context):
 
 @bot.command()
 async def stat(ctx: commands.Context):
-
+    print("ctx.author.id : " + ctx.author.id)
     print(get_stats(ctx.author.id))
     embed=discord.Embed(
         title="Stats",
