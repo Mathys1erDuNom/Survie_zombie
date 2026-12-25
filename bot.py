@@ -8,6 +8,7 @@ from monde import Piece, Batiment, Ville, Action, Event, villes
 
 from pathlib import Path
 
+
 BASE_DIR = Path(__file__).resolve().parent
 
 
@@ -224,7 +225,8 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    file = discord.File(BASE_DIR / trouve_image("Raccoun", "Armurerie", "Accueil"), filename="image.png")
+    adresse =  trouve_image("Raccoun", "Armurerie", "Accueil")
+    file = discord.File(BASE_DIR / adresse , filename=adresse.name)
     # Image en haut
     embed.set_image(url="attachment://image.png")
     # Ville , Batiment, Piece
