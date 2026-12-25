@@ -125,6 +125,7 @@ def get_stats(id):
 async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
     creation_stat()
+    print(type(ctx.author.id))
     await channel.send("pong")
 
 @bot.command()
