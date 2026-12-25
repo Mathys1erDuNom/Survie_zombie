@@ -46,8 +46,13 @@ async def on_ready():
 # ////////////// CREATION BDD //////////////
 # ///////////////////////////////////////
 
-
-
+def creation_stat():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("CREATE TABLE STATS (NAME NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
+    conn.commit()
+    
+#cursor.execute("CREATE TABLE #ExecDemo (Name NVARCHAR(50), CategoryID INT, Price DECIMAL(10,2))")
 # ///////////////////////////////////////
 # ////////////// VARIABLE //////////////
 # ///////////////////////////////////////
@@ -84,6 +89,7 @@ def get_cursor():
 @bot.command()
 async def ping(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
+    creation_stat()
     await channel.send("pong")
 
 
