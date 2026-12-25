@@ -100,7 +100,7 @@ def creation_perso(id_user):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO STATS (user_id, pv, energy, force)
+        INSERT INTO STATS (user_id, pv, energie, force)
         VALUES (%s, %s, %s, %s)
         """, (id_user, 100, 50, 10))
     conn.commit()
