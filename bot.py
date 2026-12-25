@@ -4,7 +4,7 @@ import psycopg2
 from discord.ext import commands
 from dotenv import load_dotenv
 
-from monde import Piece
+from monde import Piece, Batiment, Ville, Action, Event, chambre
 
 # /////////////////////////////////////////////
 # ////////////// PREPARATION BOT //////////////
@@ -41,6 +41,8 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
+    print(chambre.nom)
+    print(chambre.evenements[0].nom)
     await channel.send("bonjour")
 
 
@@ -141,7 +143,6 @@ async def creation(ctx: commands.Context):
 async def stat(ctx: commands.Context):
     nom_stat = ("PV", "Energie", "Force")
     statistique = get_stats(ctx.author.id)
-    print(nom_stat[0])
 
     embed=discord.Embed(
         title="Stats",
@@ -151,7 +152,6 @@ async def stat(ctx: commands.Context):
     
         embed.add_field(name=nom_stat[i], value=statistique[i+1], inline=True)
     await ctx.send(embed=embed)
-
 
 
 
