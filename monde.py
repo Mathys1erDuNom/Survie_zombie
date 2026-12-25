@@ -15,10 +15,12 @@ class Event:
         self.image = image
         
 class Piece:
-    def __init__(self, nom, actions = list[Action], evenements = list[Event]):
+    def __init__(self, nom, image, actions = list[Action], evenements = list[Event]):
         self.nom = nom
+        self.image= image
         self.actions = actions
         self.evenements = evenements
+        
     
 
 class Batiment:
@@ -41,8 +43,8 @@ class Ville:
 listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer",0,  1200)]
 listes_evenements = [Event("Apparition Zombie", "/"), Event("Attaque d'un brigand", "/")]
 
-liste_piece_armurerie_raccoun = [Piece("Accueil", listes_actions, listes_evenements ), Piece("Réserve", listes_actions, listes_evenements )]
-liste_piece_maire_raccoun = [Piece("Hall", listes_actions, listes_evenements ), Piece("Bureau", listes_actions, listes_evenements )]
+liste_piece_armurerie_raccoun = [Piece("Accueil","/images/image.png", listes_actions, listes_evenements ), Piece("Réserve", "/images/image.png", listes_actions, listes_evenements )]
+liste_piece_maire_raccoun = [Piece("Hall", "/images/image.png", listes_actions, listes_evenements ), Piece("Bureau","/images/image.png", listes_actions, listes_evenements )]
 
 batiments_raccoun = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
 

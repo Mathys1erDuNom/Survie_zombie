@@ -206,6 +206,7 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
+    print(position[3].image)
     file = discord.File(BASE_DIR / "images" / "image.png", filename="image.png")
     # Image en haut
     embed.set_image(url="attachment://image.png")
@@ -213,7 +214,7 @@ async def localisation(ctx: commands.Context):
     for i in range(0, 3):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
 
-    await ctx.send(embed=embed, file=file)
+    await ctx.send(file=file, embed=embed)
 
 
 
