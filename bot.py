@@ -167,7 +167,7 @@ def get_localisation(id):
 #////////////// Trouve image piece //////////////
 def trouve_image():
     for i, x in enumerate(villes):
-        bat = villes.batiments
+        bat = x.batiments
         print(type(bat))
             
     
