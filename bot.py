@@ -142,15 +142,14 @@ def creation_localisation(id_user, ville, batiment, piece):
         """, (id_user, ville, batiment, piece))
     conn.commit()
 
-def modification_localisation(id_user, ville, batiment, piece):
+def modification_localisation(id_user, bat, piec):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO LOCALISATION (user_id, ville, batiment, piece)
-        VALUES (%s, %s, %s, %s)
-        """, (id_user, ville, batiment, piece))
+        UPDATE LOCALISATION SET batiment = %s, piece=%s WHERE user_id=%s
+        """, (bat, piec, id_user,))
     conn.commit()
-
+# UPDATE films SET genre = 'Dramatique' WHERE genre = 'Drame';
 #////////////// GET //////////////
 
 # Récupère les stats d'un user
@@ -250,8 +249,12 @@ async def localisation(ctx: commands.Context):
 
 #/images/Mairie/Hall/hall_mairie.png
 
-
-
+@bot.command()
+async def bouge(ctx: commands.Context, b, p):
+    modification_localisation(ctx.author.id, b, p)
+    channel = bot.get_channel(CHANNEL_ID)
+    await channel.send("modification effectué")
+    
 
 
 # ///////////////////////////////////////
