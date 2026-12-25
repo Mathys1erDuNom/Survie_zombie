@@ -77,12 +77,12 @@ def creation_stat():
     conn = get_connection()
     cur = conn.cursor()
     # Temporaire
-    #cur.execute("""
-    #        DROP TABLE STATS
-    #    """)
+    cur.execute("""
+            DROP TABLE STATS
+        """)
     cur.execute("""
         CREATE TABLE IF NOT EXISTS STATS (
-            user_id TEXT PRIMARY KEY,
+            user_id INT PRIMARY KEY,
             pv INT,
             energy INT,
             force INT
