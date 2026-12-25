@@ -110,6 +110,7 @@ def creation_perso(id_user):
 
 # Récupère les stats d'un user
 def get_stats(id):
+    id = str(id)
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
