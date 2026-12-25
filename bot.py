@@ -150,7 +150,7 @@ async def stat(ctx: commands.Context):
     )
     for i in range(0, 3):
     
-        embed.add_field(name=nom_stat[i], value="test", inline=True)
+        embed.add_field(name=nom_stat[i], value=statistique[i], inline=True)
     await ctx.send(embed=embed)
 
 
