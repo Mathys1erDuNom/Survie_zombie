@@ -169,6 +169,8 @@ def trouve_image(p):
     for i, x in enumerate(villes):
         for y, bat in enumerate(x.batiments):
             for u, piec in enumerate(bat.pieces):
+                if p == piec.nom:
+                    print("identique")
                 print(type(p))
                 print(type(piec.nom))
                 
