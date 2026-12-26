@@ -1,7 +1,7 @@
 import os
 import discord
 import psycopg2
-from discord.ext import commands
+from discord.ext import commands, tasks
 from dotenv import load_dotenv
 
 from monde import Piece, Batiment, Ville, Action, Event, villes
@@ -48,8 +48,15 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
+    if not ma_boucle.is_running():
+        ma_boucle.start()
 
+###### Boucle
 
+@tasks.loop(seconds=10)
+async def ma_boucle():
+    print("boucle !")
+    # Ton code ici
 
 
 # ///////////////////////////////////////
@@ -278,8 +285,8 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    event = donne_list_event(position[1], position[2], position[3])
-    print(event[0].nom)
+    #event = donne_list_event(position[1], position[2], position[3])
+    #print(event[0].nom)
 
     adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
     chemin = BASE_DIR / adresse
