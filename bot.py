@@ -184,17 +184,55 @@ def get_localisation(id):
     return row
 
 #////////////// Trouve image piece //////////////
-def trouve_image(v, b, p):
+def trouve_image_piece(v, b, p):
     for i, x in enumerate(villes):
+        # si bonne ville
         if v == x.nom:
             for y, bat in enumerate(x.batiments):
+                # si bon batiment
                 if b == bat.nom:
                     for u, piec in enumerate(bat.pieces):
+                        # si bonne piece
                         if p == piec.nom:
                             print("trouvé")
                             return piec.image
-                
-                
+
+#////////////// Donne lsite event localisation //////////////
+def donne_list_event(v, b, p):
+    list = []
+    for i, x in enumerate(villes):
+        # si bonne ville
+        if v == x.nom:
+            for y, bat in enumerate(x.batiments):
+                # si bon batiment
+                if b == bat.nom:
+                    for u, piec in enumerate(bat.pieces):
+                        # si bonne piece
+                        if p == piec.nom:
+                            for t, ev in enumerate(piec.event):
+                                list.append(ev)
+    return list                            
+                                
+                                        
+#////////////// Trouve image piece //////////////
+def trouve_image_event(v, b, p, e):
+    for i, x in enumerate(villes):
+        # si bonne ville
+        if v == x.nom:
+            for y, bat in enumerate(x.batiments):
+                # si bon batiment
+                if b == bat.nom:
+                    for u, piec in enumerate(bat.pieces):
+                        # si bonne piece
+                        if p == piec.nom:
+                            for t, ev in enumerate(piec.events):
+                                if e == ev:
+                                    print("trouvé")
+                                    return ev.nom
+
+
+                          
+
             
     
   
@@ -242,11 +280,11 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    adresse = Path(trouve_image(position[1], position[2], position[3]))
+    print(donne_list_event(position[1], position[2], position[3]))
+    adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
     chemin = BASE_DIR / adresse
-    print("Chemin :", chemin)
-    print("Existe :", chemin.exists())
 
+    print(trouve_image_piece())
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
