@@ -302,7 +302,7 @@ async def localisation(ctx: commands.Context):
     chemin = BASE_DIR
     
     if position[5]== True :
-        adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
+        adresse = Path(trouve_image_piece(position[1], position[5], position[2], position[3]))
         chemin = BASE_DIR / adresse
 
 
