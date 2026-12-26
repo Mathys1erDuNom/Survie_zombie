@@ -120,7 +120,8 @@ def creation_table_localisation():
             ville TEXT,
             batiment TEXT,
             piece TEXT,
-            rue TEXT
+            rue TEXT,
+            dehors BOOLEAN
         )
     """)
     conn.commit()   
@@ -141,13 +142,13 @@ def creation_perso(id_user):
     conn.commit()
     cur.close()
 
-def creation_localisation(id_user, ville, batiment, piece, rue):
+def creation_localisation(id_user, ville, batiment, piece, rue, dehors):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
         INSERT INTO LOCALISATION (user_id, ville, batiment, piece, rue)
-        VALUES (%s, %s, %s, %s, %s)
-        """, (id_user, ville, batiment, piece, rue))
+        VALUES (%s, %s, %s, %s, %s,%s)
+        """, (id_user, ville, batiment, piece, rue, dehors))
     conn.commit()
     cur.close()
 
@@ -155,7 +156,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A")
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A", True)
 
 # modification
 def modification_localisation(id_user, bat, piec):
@@ -285,7 +286,7 @@ async def stat(ctx: commands.Context):
 
 @bot.command()
 async def localisation(ctx: commands.Context):
-    nom_localisation = ("Ville", "Batiment", "Piece", "Rue")
+    nom_localisation = ("Ville", "Batiment", "Piece", "Rue", "Dehors")
     position = get_localisation(ctx.author.id)
     embed=discord.Embed(
         title="Stats",
@@ -302,7 +303,7 @@ async def localisation(ctx: commands.Context):
     # Image en haut
     #embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
-    for i in range(0, 4):
+    for i in range(0, 5):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
         print(nom_localisation[i])
     # retourne image + ligne
