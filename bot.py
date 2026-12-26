@@ -48,6 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
+    print(trouve_image_piece("Raccou", "Rue A"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -196,12 +197,13 @@ def get_localisation(id):
     return row
 
 #////////////// Trouve image piece //////////////
-def trouve_image_piece(v,r, b, p):
+def trouve_image_piece(v, r):
     for i, vil in enumerate(villes):
         # si bonne ville
         if v == vil.nom:
             for y, ru in enumerate(vil.rues):
-                print(ru.nom)
+                if r == ru.nom:
+                    return ru.nom
 """    
             for a, q in enumerate(x.rues):
                 # Si bonne rue
