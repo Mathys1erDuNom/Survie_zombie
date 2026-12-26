@@ -29,8 +29,9 @@ class Batiment:
         self.pieces = pieces
 
 class Rue:
-    def __init__(self, nom, rues_voisines, actions = list[Action], evenements = list[Event], batiments=list[Batiment]):
+    def __init__(self, nom, image, rues_voisines, actions = list[Action], evenements = list[Event], batiments=list[Batiment]):
         self.nom = nom
+        self.image = image
         self.rues_voisines=rues_voisines
         self.actions=actions
         self.evenements=evenements
@@ -53,14 +54,14 @@ listes_evenements = [Event("Apparition Zombie", "k"), Event("Attaque d'un brigan
 # Rue A
 liste_piece_armurerie_raccoun = [Piece("Accueil","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
 liste_piece_maire_raccoun = [Piece("Hall", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
-batiments_raccoun_rueA = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
+batiments_raccoun_rueA = [Batiment("Armurerie", "image/", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
 rues_voisines_rueA= ["Rue B"]
 
 
 # Rue B
 liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
 liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
-batiments_raccoun_rueB = [Batiment("Ecole", liste_piece_ecole_raccoun), Batiment("Supermarche", liste_piece_supermarche_raccoun)]
+batiments_raccoun_rueB = [Batiment("Ecole", "image/",liste_piece_ecole_raccoun), Batiment("Supermarche", liste_piece_supermarche_raccoun)]
 rues_voisines_rueB= ["Rue B"]
 
 

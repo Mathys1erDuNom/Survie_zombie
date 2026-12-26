@@ -285,7 +285,7 @@ async def stat(ctx: commands.Context):
 
 @bot.command()
 async def localisation(ctx: commands.Context):
-    nom_localisation = ("Ville", "Batiment", "Piece")
+    nom_localisation = ("Ville", "Batiment", "Piece", "Rue")
     position = get_localisation(ctx.author.id)
     embed=discord.Embed(
         title="Stats",
@@ -302,7 +302,7 @@ async def localisation(ctx: commands.Context):
     # Image en haut
     #embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
-    for i in range(0, 3):
+    for i in range(0, 4):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
     # retourne image + ligne
     #await ctx.send(file=file, embed=embed)
