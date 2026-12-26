@@ -55,14 +55,14 @@ listes_evenements = [Event("Apparition Zombie", "k"), Event("Attaque d'un brigan
 liste_piece_armurerie_raccoun = [Piece("Accueil","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
 liste_piece_maire_raccoun = [Piece("Hall", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 batiments_raccoun_rueA = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
-rues_voisines_rueA= ["Rue B"]
+rues_voisines_rueA= ["RueB"]
 
 
 # Rue B
 liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
 liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 batiments_raccoun_rueB = [Batiment("Ecole",liste_piece_ecole_raccoun), Batiment("Supermarche", liste_piece_supermarche_raccoun)]
-rues_voisines_rueB= ["Rue B"]
+rues_voisines_rueB= ["RueA"]
 
 
 rues_raccoun = [Rue("RueA", "image", rues_voisines_rueA, listes_actions, listes_evenements, batiments_raccoun_rueA), Rue("RueB", "image", rues_voisines_rueB, listes_actions, listes_evenements, batiments_raccoun_rueB)]
