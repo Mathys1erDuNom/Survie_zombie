@@ -294,18 +294,19 @@ async def localisation(ctx: commands.Context):
     #event = donne_list_event(position[1], position[2], position[3])
     #print(event[0].nom)
 
-    adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
-    chemin = BASE_DIR / adresse
+    #adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
+    #chemin = BASE_DIR / adresse
 
 
-    file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+    #file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
-    embed.set_image(url=f"attachment://{adresse.name}")
+    #embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
     for i in range(0, 3):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
     # retourne image + ligne
-    await ctx.send(file=file, embed=embed)
+    #await ctx.send(file=file, embed=embed)
+    await ctx.send(embed=embed)
 
 #/images/Mairie/Hall/hall_mairie.png
 
