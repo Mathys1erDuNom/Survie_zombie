@@ -225,7 +225,7 @@ def trouve_image_event(v, b, p, e):
                     for u, piec in enumerate(bat.pieces):
                         # si bonne piece
                         if p == piec.nom:
-                            for t, ev in enumerate(piec.events):
+                            for t, ev in enumerate(piec.evenements):
                                 if e == ev:
                                     print("trouvé")
                                     return ev.nom
