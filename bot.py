@@ -48,7 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
-    print(trouve_image_piece("Raccoun", "RueA"))
+    print(trouve_image_piece("Raccoun", "RueA", "Mairie", "Hall"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
