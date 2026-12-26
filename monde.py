@@ -52,15 +52,15 @@ listes_actions = [Action("Fouiller ", 20, 600), Action("Se reposer",0,  1200)]
 listes_evenements = [Event("Apparition Zombie", "k"), Event("Attaque d'un brigand", "k")]
 
 # Rue A
-liste_piece_armurerie_raccoun = [Piece("Accueil","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
-liste_piece_maire_raccoun = [Piece("Hall", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
+liste_piece_armurerie_raccoun = [Piece("Accueil","images/raccoun/RueA/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Reserve", "images/raccoun/RueA/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
+liste_piece_maire_raccoun = [Piece("Hall", "images/raccoun/RueA/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/RueA/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 batiments_raccoun_rueA = [Batiment("Armurerie", liste_piece_armurerie_raccoun), Batiment("Mairie", liste_piece_maire_raccoun)]
 rues_voisines_rueA= ["RueB"]
 
 
 # Rue B
-liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
-liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
+liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/RueB/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/RueB/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
+liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/RueB/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/RueB//Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 batiments_raccoun_rueB = [Batiment("Ecole",liste_piece_ecole_raccoun), Batiment("Supermarche", liste_piece_supermarche_raccoun)]
 rues_voisines_rueB= ["RueA"]
 
