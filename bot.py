@@ -208,6 +208,15 @@ def trouve_image_piece(v, r, b, p):
                                 if p == piec.nom:
                                     return piec.image
 
+#////////////// Trouve image rue //////////////
+def trouve_image_rue(v, r):
+    for i, vil in enumerate(villes):
+        # si bonne ville
+        if v == vil.nom:
+            for y, ru in enumerate(vil.rues):
+                if r == ru.nom:
+                    return ru.image                             
+
 #////////////// Donne lsite event localisation //////////////
 def donne_list_event(v, b, p):
     list = []
@@ -238,7 +247,6 @@ def trouve_image_event(v, b, p, e):
                         if p == piec.nom:
                             for t, ev in enumerate(piec.evenements):
                                 if e == ev:
-                                    print("trouvé")
                                     return ev.nom
 
 
@@ -291,24 +299,23 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    #event = donne_list_event(position[1], position[2], position[3])
-    #print(event[0].nom)
+
 
     adresse = Path()
     chemin = BASE_DIR
-    
+
+    # Si à l'interieur
     if position[5]== True :
         adresse = Path(trouve_image_piece(position[1], position[4], position[2], position[3]))
-        chemin = BASE_DIR / adresse
-
-
+    else :
+        adresse = Path(trouve_image_rue(position[1], position[4]))
+    chemin = BASE_DIR / adresse
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
     for i in range(0, 5):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
-        print(nom_localisation[i])
     # retourne image + ligne
     await ctx.send(file=file, embed=embed)
     #await ctx.send(embed=embed)
