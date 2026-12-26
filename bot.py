@@ -118,9 +118,9 @@ def creation_table_localisation():
         CREATE TABLE IF NOT EXISTS LOCALISATION (
             user_id TEXT PRIMARY KEY,
             ville TEXT,
-            rue TEXT,
             batiment TEXT,
-            piece TEXT
+            piece TEXT,
+            rue TEXT,
         )
     """)
     conn.commit()   
@@ -132,7 +132,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Rue A", "Mairie", "Hall")
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A")
 
 
 def creation_perso(id_user):
@@ -149,9 +149,9 @@ def creation_localisation(id_user, ville, rue, batiment, piece):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO LOCALISATION (user_id, rue, ville, batiment, piece)
+        INSERT INTO LOCALISATION (user_id, ville, batiment, piece, rue)
         VALUES (%s, %s, %s, %s, %s)
-        """, (id_user, ville, rue, batiment, piece))
+        """, (id_user, ville, batiment, piece, rue))
     conn.commit()
     cur.close()
 
