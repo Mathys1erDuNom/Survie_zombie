@@ -308,16 +308,20 @@ async def localisation(ctx: commands.Context):
     # Si à l'interieur
     if position[5]== False :
         adresse = Path(trouve_image_piece(position[1], position[4], position[2], position[3]))
+        # Ville , Batiment, Piece
+        for i in range(0, 4):
+            embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
+    # si dehors    
     else :
         adresse = Path(trouve_image_rue(position[1], position[4]))
+        embed.add_field(name=nom_localisation[0], value=position[1], inline=True)
+        embed.add_field(name=nom_localisation[3], value=position[4], inline=True)
 
     chemin = BASE_DIR / adresse
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
-    # Ville , Batiment, Piece
-    for i in range(0, 5):
-        embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
+    
     # retourne image + ligne
     await ctx.send(file=file, embed=embed)
     #await ctx.send(embed=embed)
