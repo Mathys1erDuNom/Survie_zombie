@@ -278,7 +278,9 @@ async def localisation(ctx: commands.Context):
         title="Stats",
         color=discord.Color.red()
     )
-    print(donne_list_event(position[1], position[2], position[3]))
+    event = donne_list_event(position[1], position[2], position[3])
+    print(event[0].nom)
+
     adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
     chemin = BASE_DIR / adresse
 
