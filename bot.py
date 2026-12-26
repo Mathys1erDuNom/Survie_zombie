@@ -128,11 +128,7 @@ def creation_table_localisation():
 
 
 
-def creationBDD():
-    creation_stat()
-    creation_table_localisation()
-    #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A")
+
 
 
 def creation_perso(id_user):
@@ -145,7 +141,7 @@ def creation_perso(id_user):
     conn.commit()
     cur.close()
 
-def creation_localisation(id_user, ville, rue, batiment, piece):
+def creation_localisation(id_user, ville, batiment, piece, rue):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
@@ -155,6 +151,12 @@ def creation_localisation(id_user, ville, rue, batiment, piece):
     conn.commit()
     cur.close()
 
+def creationBDD():
+    creation_stat()
+    creation_table_localisation()
+    #Temporaire
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A")
+    
 # modification
 def modification_localisation(id_user, bat, piec):
     conn = get_connection()
