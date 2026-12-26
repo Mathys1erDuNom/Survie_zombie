@@ -259,6 +259,7 @@ def trouve_image_event(v, b, p, e):
 #////////////// Se Déplacer //////////////
 
 def bouge(id_user):
+    position = get_localisation(id_user)
     return 0
 
 # ///////////////////////////////////////
@@ -305,10 +306,11 @@ async def localisation(ctx: commands.Context):
     chemin = BASE_DIR
 
     # Si à l'interieur
-    if position[5]== True :
+    if position[5]== False :
         adresse = Path(trouve_image_piece(position[1], position[4], position[2], position[3]))
     else :
         adresse = Path(trouve_image_rue(position[1], position[4]))
+
     chemin = BASE_DIR / adresse
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
