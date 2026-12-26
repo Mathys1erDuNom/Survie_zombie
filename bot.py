@@ -197,13 +197,17 @@ def get_localisation(id):
     return row
 
 #////////////// Trouve image piece //////////////
-def trouve_image_piece(v, r):
+def trouve_image_piece(v, r, b, p):
     for i, vil in enumerate(villes):
         # si bonne ville
         if v == vil.nom:
             for y, ru in enumerate(vil.rues):
                 if r == ru.nom:
-                    return ru.nom
+                    for t, bat in enumerate(ru.batiments):
+                        if b == bat.nom:
+                            for u, piec in enumerate(bat.pieces):
+                                if p == piec.nom:
+                                    return piec.image
 """    
             for a, q in enumerate(x.rues):
                 # Si bonne rue
