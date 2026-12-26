@@ -146,7 +146,7 @@ def creation_localisation(id_user, ville, batiment, piece, rue, dehors):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO LOCALISATION (user_id, ville, batiment, piece, rue)
+        INSERT INTO LOCALISATION (user_id, ville, batiment, piece, rue, dehors)
         VALUES (%s, %s, %s, %s, %s,%s)
         """, (id_user, ville, batiment, piece, rue, dehors))
     conn.commit()
