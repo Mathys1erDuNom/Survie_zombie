@@ -118,7 +118,7 @@ def creation_table_localisation():
         CREATE TABLE IF NOT EXISTS LOCALISATION (
             user_id TEXT PRIMARY KEY,
             ville TEXT,
-            rue TETX,
+            rue TEXT,
             batiment TEXT,
             piece TEXT
         )
