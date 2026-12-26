@@ -284,7 +284,7 @@ async def localisation(ctx: commands.Context):
     adresse = Path(trouve_image_piece(position[1], position[2], position[3]))
     chemin = BASE_DIR / adresse
 
-    print(trouve_image_piece())
+
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
