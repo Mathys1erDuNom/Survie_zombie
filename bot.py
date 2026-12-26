@@ -156,7 +156,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A", True)
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "RueA", True)
 
 # modification
 def modification_localisation(id_user, bat, piec):
