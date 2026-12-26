@@ -48,7 +48,6 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
-    print(trouve_image_piece("Raccoun", "RueA", "Mairie", "Hall"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -208,19 +207,7 @@ def trouve_image_piece(v, r, b, p):
                             for u, piec in enumerate(bat.pieces):
                                 if p == piec.nom:
                                     return piec.image
-"""    
-            for a, q in enumerate(x.rues):
-                # Si bonne rue
-                if r == q.nom:
-                    for y, bat in enumerate(q.batiments):
-                        # si bon batiment
-                        if b == bat.nom:
-                            for u, piec in enumerate(bat.pieces):
-                                # si bonne piece
-                                if p == piec.nom:
-                                    print("trouvé")
-                                    return piec.image
-"""
+
 #////////////// Donne lsite event localisation //////////////
 def donne_list_event(v, b, p):
     list = []
@@ -310,12 +297,12 @@ async def localisation(ctx: commands.Context):
     adresse = Path()
     chemin = BASE_DIR
     
-    #if position[5]== True :
-    adresse = Path(trouve_image_piece(position[1], position[4], position[2], position[3]))
-      #  chemin = BASE_DIR / adresse
+    if position[5]== True :
+        adresse = Path(trouve_image_piece(position[1], position[4], position[2], position[3]))
+        chemin = BASE_DIR / adresse
 
 
-    #file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+    file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
     # Ville , Batiment, Piece
@@ -323,8 +310,8 @@ async def localisation(ctx: commands.Context):
         embed.add_field(name=nom_localisation[i], value=position[i+1], inline=True)
         print(nom_localisation[i])
     # retourne image + ligne
-    #await ctx.send(file=file, embed=embed)
-    await ctx.send(embed=embed)
+    await ctx.send(file=file, embed=embed)
+    #await ctx.send(embed=embed)
 
 
 #/images/Mairie/Hall/hall_mairie.png
