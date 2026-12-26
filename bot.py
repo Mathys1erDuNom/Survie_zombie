@@ -209,7 +209,7 @@ def donne_list_event(v, b, p):
                     for u, piec in enumerate(bat.pieces):
                         # si bonne piece
                         if p == piec.nom:
-                            for t, ev in enumerate(piec.event):
+                            for t, ev in enumerate(piec.evenements):
                                 list.append(ev)
     return list                            
                                 
