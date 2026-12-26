@@ -120,7 +120,7 @@ def creation_table_localisation():
             ville TEXT,
             batiment TEXT,
             piece TEXT,
-            rue TEXT,
+            rue TEXT
         )
     """)
     conn.commit()   
@@ -156,7 +156,7 @@ def creationBDD():
     creation_table_localisation()
     #Temporaire
     creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "Rue A")
-    
+
 # modification
 def modification_localisation(id_user, bat, piec):
     conn = get_connection()
