@@ -47,8 +47,6 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
-    print(type(trouve_image("Raccoun", "Armurerie", "Accueil")))
-    
     await channel.send("bonjour")
 
 
