@@ -378,11 +378,17 @@ async def bouge(ctx: commands.Context):
 
 
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
-        print(rues_voisines)
-        print(rues_voisines[0])
         for ru in rues_voisines:
-            print(type(ru))
-            print(ru)
+            bouton = discord.ui.Button(
+                        label=ru,
+                        style=discord.ButtonStyle.primary
+                        )
+            # lambda est pour se souvenir des valeur de nom
+            bouton.callback = lambda interaction, nom=ru: deplacer(interaction, nom)
+            
+            # Ajouter les boutons
+            view.add_item(bouton) 
+           
 
         
 
