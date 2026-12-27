@@ -331,22 +331,18 @@ async def bouge(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
 
     position = get_localisation(ctx.author.id)
-    print(position)
-    print(position[1])
-    print(position[2])
-    print(position[3])
-    pieces = donne_list_pieces("Raccoun", "RueA", "Mairie")
-    print(pieces[0].nom)
     # Si à l'interieur
-    #print("avant le if")
-    #if position[5]== True:#False:
-       # print("après le if")
+
+    if position[5]== True:#False:
+       
         # Autres pieces
-        #pieces = donne_list_pieces(position[1], position[2], position[3])
-        #print(pieces[0].nom)
+        pieces = donne_list_pieces(position[1], position[4], position[2])
+        for i, pi in enumerate(pieces):
+            print(pi.nom)
+
 
         # Rues voisines
-        #return 0
+        return 0
     
     
 
