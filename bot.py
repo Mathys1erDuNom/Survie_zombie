@@ -48,7 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
-    print(donne_list_pieces("Raccoun", "RueA",  "Mairie"))
+    #print(donne_list_pieces("Raccoun", "RueA",  "Mairie"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -332,6 +332,9 @@ async def bouge(ctx: commands.Context):
     # Si à l'interieur
     if position[5]== False:
         # Autres pieces
+        pieces = donne_list_pieces(position[1], position[2], position[3])
+        for i, pie in enumerate(pieces):
+            print(pie.nom)
 
         # Rues voisines
         return 0
