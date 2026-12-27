@@ -449,7 +449,7 @@ async def bouge(ctx: commands.Context):
         # Les batiments disponibles
         batiments = donne_list_batiment(position[1], position[4])
         for b in batiments : 
-            for p in b:
+            for p in b.pieces:
                 bouton = discord.ui.Button(
                         label=p.nom,
                         style=discord.ButtonStyle.primary
