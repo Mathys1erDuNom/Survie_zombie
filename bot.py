@@ -378,12 +378,12 @@ async def bouge(ctx: commands.Context):
 
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
         for ru in rues_voisines:
-            print(ru)
+            print(type(ru))
 
         
 
 
-    # dehors
+    # Si dehors
     else:
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
         
