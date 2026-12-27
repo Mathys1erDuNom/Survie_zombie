@@ -245,8 +245,11 @@ def donne_list_pieces(v, r, b):
                 # si bonne rue
                 if r == ru.nom:
                     for t, bat in enumerate(ru.batiments):
+                        # Si bon batiment
                         if b == bat.nom:
-                            list=bat.pieces
+                            for o, piec in enumerate(bat.pieces):
+                                list.append(piec)
+                            
 
     return list                
   
