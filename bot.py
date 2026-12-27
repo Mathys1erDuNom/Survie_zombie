@@ -330,7 +330,7 @@ async def bouge(ctx: commands.Context):
     position = get_localisation(ctx.author.id)
     print(position)
     # Si à l'interieur
-    if position[5]== False:
+    if position[5]== True:#False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[2], position[3])
         for i, pie in enumerate(pieces):
