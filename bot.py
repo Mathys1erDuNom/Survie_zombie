@@ -348,7 +348,7 @@ async def bouge(ctx: commands.Context):
 
 
 
-    async def déplacer(interaction, name):
+    async def deplacer(interaction, name):
         await interaction.response.send_message(
             "Vous allez à " + name,
             ephemeral=True
@@ -359,17 +359,25 @@ async def bouge(ctx: commands.Context):
     # Si à l'interieur
 
     if position[5] == True:#False:
-        i = 0
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
-        print(f"Pièces : {len(pieces)}")
-
+        
+        # creation bouton
         for y, pie in enumerate(pieces):
-            return 0
+            bouton = discord.ui.Button(
+                    label="Informations",
+                    style=discord.ButtonStyle.primary
+            )
+            
+            bouton.callback = lambda interaction: deplacer(interaction, pie.nom)
+
+             # Ajouter les boutons
+            view.add_item(bouton) 
+  
 
 
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
-        print(f"Rues voisines : {len(rues_voisines)}")
+        
 
 
     # dehors
@@ -381,6 +389,16 @@ async def bouge(ctx: commands.Context):
 
     # Rues voisines
         return 0
+
+    # Embed
+    embed = discord.Embed(
+            title="Aide",
+            description="Choisis une action :",
+            color=discord.Color.red()
+    )
+    await ctx.send(embed=embed, view=view)
+
+    
     
     
 
@@ -398,13 +416,14 @@ async def aide(ctx):
         style=discord.ButtonStyle.primary
     )
 
-    async def action1(interaction):
+    async def action1(interaction, nom):
         await interaction.response.send_message(
-            "Bienvenue dans le jeu !",
+            "Bienvenue dans le jeu !" + nom,
             ephemeral=True
         )
 
-    bouton1.callback = action1
+    bouton1.callback = action1("test")
+    bouton1.callback = lambda interaction: action1(interaction, "test")
 
     # Bouton 2
     bouton2 = discord.ui.Button(
