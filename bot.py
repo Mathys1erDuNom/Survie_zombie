@@ -263,7 +263,8 @@ def donne_list_rues_voisines(v, r):
             for y, ru in enumerate(vil.rues):
                 # si bonne rue
                 if r == ru.nom:
-                    list.append(ru.rues_voisines)
+                    # Ajoute les éléments de liste individuellement
+                    list.extend(ru.rues_voisines)
                     
                             
 
