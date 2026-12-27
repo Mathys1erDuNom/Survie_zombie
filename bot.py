@@ -365,7 +365,7 @@ async def bouge(ctx: commands.Context):
         # creation bouton
         for y, pie in enumerate(pieces):
             bouton = discord.ui.Button(
-                    label="Informations",
+                    label=pie.nom,
                     style=discord.ButtonStyle.primary
             )
             
