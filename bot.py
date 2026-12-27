@@ -335,9 +335,7 @@ async def bouge(ctx: commands.Context):
         print("après le if")
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[2], position[3])
-        for i, pie in enumerate(pieces):
-            print("dans le for")
-            print(pie.nom)
+        print(pieces)
 
         # Rues voisines
         return 0
