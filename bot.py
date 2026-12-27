@@ -47,7 +47,7 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
-    await channel.send("bonjour")
+    await channel.send("Je suis opérationnel")
     #print(donne_list_pieces("Raccoun", "RueA",  "Mairie"))
     if not ma_boucle.is_running():
         ma_boucle.start()
@@ -336,7 +336,7 @@ async def bouge(ctx: commands.Context):
     print(position[2])
     print(position[3])
     pieces = donne_list_pieces("Raccoun", "RueA", "Mairie")
-    print(pieces[0])
+    print(pieces[0].nom)
     # Si à l'interieur
     #print("avant le if")
     #if position[5]== True:#False:
