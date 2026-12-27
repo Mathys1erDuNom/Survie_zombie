@@ -48,6 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
+    print(donne_list_pieces("Raccoun", "Mairie"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -216,6 +217,21 @@ def trouve_image_rue(v, r):
             for y, ru in enumerate(vil.rues):
                 if r == ru.nom:
                     return ru.image                             
+                                        
+#////////////// Trouve image piece //////////////
+def trouve_image_event(v, b, p, e):
+    for i, x in enumerate(villes):
+        # si bonne ville
+        if v == x.nom:
+            for y, bat in enumerate(x.batiments):
+                # si bon batiment
+                if b == bat.nom:
+                    for u, piec in enumerate(bat.pieces):
+                        # si bonne piece
+                        if p == piec.nom:
+                            for t, ev in enumerate(piec.evenements):
+                                if e == ev:
+                                    return ev.nom
 
 #////////////// Donne lsite event localisation //////////////
 def donne_list_event(v, b, p):
@@ -233,27 +249,19 @@ def donne_list_event(v, b, p):
                                 list.append(ev)
     return list                            
                                 
-                                        
-#////////////// Trouve image piece //////////////
-def trouve_image_event(v, b, p, e):
+                          
+
+#////////////// Donne liste pieces d'un batiments //////////////
+def donne_list_pieces(v, b):
+    list = []
     for i, x in enumerate(villes):
         # si bonne ville
         if v == x.nom:
             for y, bat in enumerate(x.batiments):
                 # si bon batiment
                 if b == bat.nom:
-                    for u, piec in enumerate(bat.pieces):
-                        # si bonne piece
-                        if p == piec.nom:
-                            for t, ev in enumerate(piec.evenements):
-                                if e == ev:
-                                    return ev.nom
-
-
-                          
-
-            
-    
+                    list = bat.pieces
+    return list                
   
 
 #////////////// Se Déplacer //////////////
@@ -334,6 +342,12 @@ async def bouge(ctx: commands.Context):
 
     position = get_localisation(ctx.author.id)
     print(position)
+    # Si à l'interieur
+    if position[5]== False:
+        # Autres pieces
+
+        # Rues voisines
+        return 0
     
     
 
