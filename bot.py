@@ -359,13 +359,17 @@ async def bouge(ctx: commands.Context):
     # Si à l'interieur
 
     if position[5] == True:#False:
+        i = 0
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
-        print(f"Pièces : {pieces}")
+        print(f"Pièces : {len(pieces)}")
+
+        for y, pie in enumerate(pieces):
+            return 0
 
 
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
-        print(f"Rues voisines : {rues_voisines}")
+        print(f"Rues voisines : {len(rues_voisines)}")
 
 
     # dehors
