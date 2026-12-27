@@ -381,11 +381,25 @@ async def bouge(ctx: commands.Context):
                 ephemeral=True
     )
     # Déplacement Rue vers Batiment
-    async def deplacer_rue_vers_batiment(interaction, name):
-        await interaction.response.send_message(
-                "Vous allez à " + name,
-                ephemeral=True
-    )
+    async def deplacer_rue_vers_batiment(interaction, ville, rue, name):
+        view = discord.ui.View()
+        pieces = donne_list_pieces(villes, rue, name)
+        # creation bouton
+        for y, pie in enumerate(pieces):
+                bouton = discord.ui.Button(
+                label=pie.nom,
+                style=discord.ButtonStyle.primary
+                )
+        # lambda est pour se souvenir des valeur de nom
+        bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
+        
+        # Ajouter les boutons
+        view.add_item(bouton) 
+
+  
+
+
+    
     # Déplacement Rue vers Piece
     async def deplacer_rue_vers_piece(interaction, name):
         await interaction.response.send_message(
@@ -455,7 +469,7 @@ async def bouge(ctx: commands.Context):
                         style=discord.ButtonStyle.primary
             )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, nom=b.nom: deplacer_rue_vers_batiment(interaction, nom)
+            bouton.callback = lambda interaction, nom=b.nom: deplacer_rue_vers_batiment(interaction, position[1], position[4],nom)
                 
             # Ajouter les boutons
             view.add_item(bouton) 
