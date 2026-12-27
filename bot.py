@@ -368,8 +368,8 @@ async def bouge(ctx: commands.Context):
                     label=pie.nom,
                     style=discord.ButtonStyle.primary
             )
-            
-            bouton.callback = lambda interaction: deplacer(interaction, pie.nom)
+            # lambda est pour se souvenir des valeur de nom
+            bouton.callback = lambda interaction, nom=pie.nom: deplacer(interaction, nom)
 
              # Ajouter les boutons
             view.add_item(bouton) 
