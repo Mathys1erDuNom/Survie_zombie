@@ -252,7 +252,22 @@ def donne_list_pieces(v, r, b):
                             
 
     return list                
-  
+
+
+#////////////// Donne liste de rues voisines //////////////
+def donne_list_rues_voisines(v, r):
+    list = []
+    for i, vil in enumerate(villes):
+        # si bonne ville
+        if v == vil.nom:
+            for y, ru in enumerate(vil.rues):
+                # si bonne rue
+                if r == ru.nom:
+                    list.append(ru.rues_voisines)
+                    
+                            
+
+    return list         
 
 #////////////// Se Déplacer //////////////
 
@@ -333,15 +348,17 @@ async def bouge(ctx: commands.Context):
     position = get_localisation(ctx.author.id)
     # Si à l'interieur
 
-    if position[5]== True:#False:
+    if position[5] == False:
        
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
-        for i, pi in enumerate(pieces):
-            print(pi.nom)
+    # dehors
+    else:
+        rues_voisines = donne_list_rues_voisines(position[1], position[4])
+        print(rues_voisines)
 
 
-        # Rues voisines
+    # Rues voisines
         return 0
     
     
