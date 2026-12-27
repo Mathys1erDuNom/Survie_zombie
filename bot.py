@@ -336,7 +336,7 @@ async def bouge(ctx: commands.Context):
     print(position[2])
     print(position[3])
     pieces = donne_list_pieces("Raccoun", "RueA", "Mairie")
-    print(donne_list_pieces)
+    print(pieces[0])
     # Si à l'interieur
     #print("avant le if")
     #if position[5]== True:#False:
