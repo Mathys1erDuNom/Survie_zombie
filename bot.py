@@ -260,7 +260,7 @@ def trouve_image_event(v, b, p, e):
 
 def bouge(id_user):
     position = get_localisation(id_user)
-    return 0
+    return position
 
 # ///////////////////////////////////////
 # ////////////// COMMANDES //////////////
@@ -333,7 +333,7 @@ async def localisation(ctx: commands.Context):
 async def bouge(ctx: commands.Context, b, p):
     modification_localisation(ctx.author.id, b, p)
     channel = bot.get_channel(CHANNEL_ID)
-    await channel.send("modification effectué")
+    await channel.send(bouge(ctx.author.id))
     
 
 
