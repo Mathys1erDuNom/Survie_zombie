@@ -328,9 +328,11 @@ async def bouge(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
 
     position = get_localisation(ctx.author.id)
-    print(position)
+
     # Si à l'interieur
+    print("avant le if")
     if position[5]== True:#False:
+        print("après le if")
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[2], position[3])
         for i, pie in enumerate(pieces):
