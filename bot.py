@@ -383,8 +383,14 @@ async def bouge(ctx: commands.Context):
     # Déplacement Rue vers Batiment
     async def deplacer_rue_vers_batiment(interaction, ville, rue, name):
         view = discord.ui.View()
-        pieces = donne_list_pieces(villes, rue, name)
+        print(ville)
+        print(rue)
+        print(name)
+        pieces = donne_list_pieces(ville, rue, name)
+        print("piece")
+        print(pieces)
         # creation bouton
+        """
         for y, pie in enumerate(pieces):
                 bouton = discord.ui.Button(
                 label=pie.nom,
@@ -395,6 +401,7 @@ async def bouge(ctx: commands.Context):
         
         # Ajouter les boutons
         view.add_item(bouton) 
+        """
 
   
 
