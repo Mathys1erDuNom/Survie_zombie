@@ -451,9 +451,6 @@ async def bouge(ctx: commands.Context):
         
 
 
-    # Rues voisines
-        return 0
-
     # Embed
     embed = discord.Embed(
             title="Aide",
