@@ -346,11 +346,18 @@ async def bouge(ctx: commands.Context):
     channel = bot.get_channel(CHANNEL_ID)
     view = discord.ui.View()
 
+
+
+    async def déplacer(interaction, name):
+        await interaction.response.send_message(
+            "Vous allez à " + name,
+            ephemeral=True
+    )
     # Récupère la position
     position = get_localisation(ctx.author.id)
     # Si à l'interieur
 
-    if position[5] == False:
+    if position[5] == True:#False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
         print(len(pieces))
