@@ -449,16 +449,16 @@ async def bouge(ctx: commands.Context):
         # Les batiments disponibles
         batiments = donne_list_batiment(position[1], position[4])
         for b in batiments : 
-            for p in b.pieces:
-                bouton = discord.ui.Button(
-                        label=p.nom,
+            
+            bouton = discord.ui.Button(
+                        label=b.nom,
                         style=discord.ButtonStyle.primary
-                        )
-                # lambda est pour se souvenir des valeur de nom
-                bouton.callback = lambda interaction, nom=p.nom: deplacer_rue_vers_batiment(interaction, nom)
+            )
+            # lambda est pour se souvenir des valeur de nom
+            bouton.callback = lambda interaction, nom=b.nom: deplacer_rue_vers_batiment(interaction, nom)
                 
-                # Ajouter les boutons
-                view.add_item(bouton) 
+            # Ajouter les boutons
+            view.add_item(bouton) 
 
 
 
