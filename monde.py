@@ -29,7 +29,7 @@ class Batiment:
         self.pieces = pieces
 
 class Rue:
-    def __init__(self, nom, image, rues_voisines, actions = list[Action], evenements = list[Event], batiments=list[Batiment]):
+    def __init__(self, nom, image, rues_voisines=list[str], actions = list[Action], evenements = list[Event], batiments=list[Batiment]):
         self.nom = nom
         self.image = image
         self.rues_voisines=rues_voisines
