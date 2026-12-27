@@ -338,7 +338,7 @@ async def localisation(ctx: commands.Context):
     #await ctx.send(embed=embed)
 
 
-#/images/Mairie/Hall/hall_mairie.png
+
 
 @bot.command()
 async def bouge(ctx: commands.Context):
@@ -349,13 +349,14 @@ async def bouge(ctx: commands.Context):
     # Si à l'interieur
 
     if position[5] == False:
-       
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
+        rues_voisines = donne_list_rues_voisines(position[1], position[4])
     # dehors
     else:
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
-        print(rues_voisines)
+        
+        
 
 
     # Rues voisines
@@ -364,6 +365,56 @@ async def bouge(ctx: commands.Context):
     
 
 
+
+
+@bot.command()
+async def aide(ctx):
+
+    view = discord.ui.View()
+
+    # Bouton 1
+    bouton1 = discord.ui.Button(
+        label="Informations",
+        style=discord.ButtonStyle.primary
+    )
+
+    async def action1(interaction):
+        await interaction.response.send_message(
+            "Bienvenue dans le jeu !",
+            ephemeral=True
+        )
+
+    bouton1.callback = action1
+
+    # Bouton 2
+    bouton2 = discord.ui.Button(
+        label="Localisation",
+        style=discord.ButtonStyle.success
+    )
+
+    async def action2(interaction):
+
+        position = get_localisation(interaction.user.id)
+
+        await interaction.response.send_message(
+            f"Ta position : {position}",
+            ephemeral=True
+        )
+
+    bouton2.callback = action2
+
+    # Ajouter les boutons
+    view.add_item(bouton1)
+    view.add_item(bouton2)
+
+    # Embed
+    embed = discord.Embed(
+        title="Aide",
+        description="Choisis une action :",
+        color=discord.Color.red()
+    )
+
+    await ctx.send(embed=embed, view=view)
 # ///////////////////////////////////////
 # ////////////// LANCEMENT //////////////
 # ///////////////////////////////////////
