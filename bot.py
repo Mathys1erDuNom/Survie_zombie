@@ -393,11 +393,18 @@ async def bouge(ctx: commands.Context):
                 label=pie.nom,
                 style=discord.ButtonStyle.primary
                 )
-        # lambda est pour se souvenir des valeur de nom
-        bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
-        
-        # Ajouter les boutons
-        view.add_item(bouton) 
+                # lambda est pour se souvenir des valeur de nom
+                bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
+                # Ajouter les boutons
+                view.add_item(bouton) 
+
+        # Embed
+        embed = discord.Embed(
+                    title="Quel Pièce ?",
+                    description="Choisis une pièce :",
+                    color=discord.Color.red()
+            )
+        await ctx.send(embed=embed, view=view)
         
 
   
