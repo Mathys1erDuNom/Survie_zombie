@@ -48,7 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("bonjour")
-    print(donne_list_pieces("Raccoun", "Mairie"))
+    print(donne_list_pieces("Raccoun", "RueA",  "Mairie"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -233,34 +233,21 @@ def trouve_image_event(v, b, p, e):
                                 if e == ev:
                                     return ev.nom
 
-#////////////// Donne lsite event localisation //////////////
-def donne_list_event(v, b, p):
-    list = []
-    for i, x in enumerate(villes):
-        # si bonne ville
-        if v == x.nom:
-            for y, bat in enumerate(x.batiments):
-                # si bon batiment
-                if b == bat.nom:
-                    for u, piec in enumerate(bat.pieces):
-                        # si bonne piece
-                        if p == piec.nom:
-                            for t, ev in enumerate(piec.evenements):
-                                list.append(ev)
-    return list                            
-                                
-                          
+                      
 
 #////////////// Donne liste pieces d'un batiments //////////////
-def donne_list_pieces(v, b):
+def donne_list_pieces(v, r, b):
     list = []
-    for i, x in enumerate(villes):
+    for i, vil in enumerate(villes):
         # si bonne ville
-        if v == x.nom:
-            for y, bat in enumerate(x.batiments):
-                # si bon batiment
-                if b == bat.nom:
-                    list = bat.pieces
+        if v == vil.nom:
+            for y, ru in enumerate(vil.rues):
+                # si bonne rue
+                if r == ru.nom:
+                    for t, bat in enumerate(ru.batiments):
+                        if b == bat.nom:
+                            list=bat.pieces
+
     return list                
   
 
