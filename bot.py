@@ -353,6 +353,7 @@ async def bouge(ctx: commands.Context):
             "Vous allez à " + name,
             ephemeral=True
     )
+        
     # Récupère la position
     position = get_localisation(ctx.author.id)
     # Si à l'interieur
@@ -360,11 +361,11 @@ async def bouge(ctx: commands.Context):
     if position[5] == True:#False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
-        print(len(pieces))
+        print(f"Pièces : {pieces}")
 
 
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
-        print(len(rues_voisines))
+        print(f"Rues voisines : {rues_voisines}")
 
 
     # dehors
