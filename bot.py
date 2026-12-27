@@ -342,16 +342,24 @@ async def localisation(ctx: commands.Context):
 
 @bot.command()
 async def bouge(ctx: commands.Context):
-    # modification_localisation(ctx.author.id, b, p)
+    
     channel = bot.get_channel(CHANNEL_ID)
+    view = discord.ui.View()
 
+    # Récupère la position
     position = get_localisation(ctx.author.id)
     # Si à l'interieur
 
     if position[5] == False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
+        print(len(pieces))
+
+
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
+        print(len(rues_voisines))
+
+
     # dehors
     else:
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
