@@ -48,7 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("Je suis opérationnel")
-    #print(donne_list_pieces("Raccoun", "RueA",  "Mairie"))
+    print(donne_list_batiment("Raccoun", "RueA"))
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -253,6 +253,20 @@ def donne_list_pieces(v, r, b):
 
     return list                
 
+#////////////// Donne liste batiment d'une rue //////////////
+def donne_list_batiment(v, r):
+    list = []
+    for i, vil in enumerate(villes):
+        # si bonne ville
+        if v == vil.nom:
+            for y, ru in enumerate(vil.rues):
+                # si bonne rue
+                if r == ru.nom:
+                    for o, b in enumerate(ru.batiments):
+                        list.append(b)
+                            
+
+    return list            
 
 #////////////// Donne liste de rues voisines //////////////
 def donne_list_rues_voisines(v, r):
@@ -348,17 +362,41 @@ async def bouge(ctx: commands.Context):
     view = discord.ui.View()
 
 
-
-    async def deplacer(interaction, name):
+    # Déplacement Piece vers Piece
+    async def deplacer_piece_vers_piece(interaction, name):
         await interaction.response.send_message(
             "Vous allez à " + name,
             ephemeral=True
     )
+    # Déplacement Piece vers Rue
+    async def deplacer_piece_vers_rue(interaction, name):
+        await interaction.response.send_message(
+            "Vous allez à " + name,
+            ephemeral=True
+    )
+    # Déplacement Rue vers Rue
+    async def deplacer_rue_vers_rue(interaction, name):
+        await interaction.response.send_message(
+                "Vous allez à " + name,
+                ephemeral=True
+    )
+    # Déplacement Rue vers Batiment
+    async def deplacer_rue_vers_batiment(interaction, name):
+        await interaction.response.send_message(
+                "Vous allez à " + name,
+                ephemeral=True
+    )
+    # Déplacement Rue vers Piece
+    async def deplacer_rue_vers_piece(interaction, name):
+        await interaction.response.send_message(
+                "Vous allez à " + name,
+                ephemeral=True
+    )
         
     # Récupère la position
     position = get_localisation(ctx.author.id)
-    # Si à l'interieur
 
+    # Si à l'interieur
     if position[5] == True:#False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
@@ -370,7 +408,7 @@ async def bouge(ctx: commands.Context):
                     style=discord.ButtonStyle.primary
             )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, nom=pie.nom: deplacer(interaction, nom)
+            bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
 
              # Ajouter les boutons
             view.add_item(bouton) 
@@ -384,7 +422,7 @@ async def bouge(ctx: commands.Context):
                         style=discord.ButtonStyle.primary
                         )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, nom=ru: deplacer(interaction, nom)
+            bouton.callback = lambda interaction, nom=ru: deplacer_piece_vers_rue(interaction, nom)
             
             # Ajouter les boutons
             view.add_item(bouton) 
