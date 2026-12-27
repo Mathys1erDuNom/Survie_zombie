@@ -48,7 +48,7 @@ async def on_ready():
         return
     creationBDD()
     await channel.send("Je suis opérationnel")
-    print(donne_list_batiment("Raccoun", "RueA"))
+    
     if not ma_boucle.is_running():
         ma_boucle.start()
 
@@ -397,7 +397,7 @@ async def bouge(ctx: commands.Context):
     position = get_localisation(ctx.author.id)
 
     # Si à l'interieur
-    if position[5] == True:#False:
+    if position[5] == False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
         
@@ -433,7 +433,20 @@ async def bouge(ctx: commands.Context):
 
     # Si dehors
     else:
+        # Les rues disponibles
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
+        for ru in rues_voisines:
+                    bouton = discord.ui.Button(
+                                label=ru,
+                                style=discord.ButtonStyle.primary
+                                )
+                    # lambda est pour se souvenir des valeur de nom
+                    bouton.callback = lambda interaction, nom=ru: deplacer_piece_vers_rue(interaction, nom)
+                    
+                    # Ajouter les boutons
+                    view.add_item(bouton) 
+        # Les batiments disponibles
+        batiments = donne_list_batiment(position[1], position[4])
         
         
 
