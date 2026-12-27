@@ -258,9 +258,7 @@ def trouve_image_event(v, b, p, e):
 
 #////////////// Se Déplacer //////////////
 
-def bouge(id_user):
-    position = get_localisation(id_user)
-    return position
+
 
 # ///////////////////////////////////////
 # ////////////// COMMANDES //////////////
@@ -330,10 +328,13 @@ async def localisation(ctx: commands.Context):
 #/images/Mairie/Hall/hall_mairie.png
 
 @bot.command()
-async def bouge(ctx: commands.Context, b, p):
-    modification_localisation(ctx.author.id, b, p)
+async def bouge(ctx: commands.Context):
+    # modification_localisation(ctx.author.id, b, p)
     channel = bot.get_channel(CHANNEL_ID)
-    await channel.send(bouge(ctx.author.id))
+
+    position = get_localisation(ctx.author.id)
+    print(position)
+    
     
 
 
