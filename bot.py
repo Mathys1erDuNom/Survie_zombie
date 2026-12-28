@@ -172,15 +172,19 @@ def modification_localisation(id_user, bat, piec):
 
 # modification piece
 def modification_localisation_piece(id_user, vi, bat, piec, ru):
-    print("modification localisation piece")
-    print(vi)
-    print(bat)
-    print(piec)
-    print(ru)
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
         UPDATE LOCALISATION SET ville=%s, batiment=%s, piece=%s, rue=%s WHERE user_id=%s
+        """, (vi, bat, piec, ru, id_user,))
+    conn.commit()
+    cur.close()
+
+def modification_localisation_rue_vers_piece(id_user, vi, bat, piec, ru):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        UPDATE LOCALISATION SET ville=%s, batiment=%s, piece=%s, rue=%s, dehors=False WHERE user_id=%s
         """, (vi, bat, piec, ru, id_user,))
     conn.commit()
     cur.close()
@@ -450,7 +454,7 @@ async def bouge(ctx: commands.Context):
           
                 # lambda est pour se souvenir des valeur de nom
                 #
-                bouton.callback = lambda interaction, ville=vil, rue=ru, batiment=bat, nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+                bouton.callback = lambda interaction, ville=vil, rue=ru, batiment=bat, nom=pie.nom: deplacer_rue_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
                 
                 # Ajouter les boutons
                 view.add_item(bouton) 
@@ -465,11 +469,20 @@ async def bouge(ctx: commands.Context):
     #///////////////////////////////
     # Déplacement Rue vers Piece
     #///////////////////////////////
-    async def deplacer_rue_vers_piece(interaction, name):
-        await interaction.response.send_message(
-                "Vous allez à " + name,
-                ephemeral=True
-    )
+    async def deplacer_rue_vers_piece(interaction, id, v, r, bat, pie):
+            
+            modification_localisation_rue_vers_piece(str(id), v, bat, pie, r)
+            # trouve l'image de la rue
+    
+            #print (Path(trouve_image_piece(v, r, bat, pie)))
+            adresse = Path(trouve_image_piece(v, r, bat, pie))
+            file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+            # envoie le message
+            await interaction.response.send_message(
+                    "Vous allez à " + pie,
+                    file=file,
+                    ephemeral=True
+            )
         
     # Récupère la position
     position = get_localisation(ctx.author.id)
