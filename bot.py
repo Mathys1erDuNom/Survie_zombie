@@ -339,7 +339,7 @@ async def localisation(ctx: commands.Context):
 
 
     adresse = Path()
-    chemin = BASE_DIR
+    
 
     # Si à l'interieur
     if position[5]== False :
@@ -353,7 +353,7 @@ async def localisation(ctx: commands.Context):
         embed.add_field(name=nom_localisation[0], value=position[1], inline=True)
         embed.add_field(name=nom_localisation[3], value=position[4], inline=True)
 
-    chemin = BASE_DIR / adresse
+    
     file = discord.File(BASE_DIR / adresse , filename= adresse.name)
     # Image en haut
     embed.set_image(url=f"attachment://{adresse.name}")
@@ -361,8 +361,6 @@ async def localisation(ctx: commands.Context):
     # retourne image + ligne
     await ctx.send(file=file, embed=embed)
     #await ctx.send(embed=embed)
-
-
 
 
 @bot.command()
@@ -385,12 +383,22 @@ async def bouge(ctx: commands.Context):
             ephemeral=True
     )
     # Déplacement Rue vers Rue
-    async def deplacer_rue_vers_rue(interaction, user_id,  rue):
+    async def deplacer_rue_vers_rue(interaction, user_id, ville, rue):
+
+        # modifie la localisation
         modification_localisation_rue(str(user_id), rue)
+
+        # trouve l'image de la rue
+        adresse = Path(trouve_image_rue(ville, rue))
+        file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+
+        # envoie le message
         await interaction.response.send_message(
                 "Vous allez à " + rue,
+                file=file,
                 ephemeral=True
-    )
+        )
+        
     # Déplacement Rue vers Batiment
     async def deplacer_rue_vers_batiment(interaction, ville, rue, name):
         view = discord.ui.View()
@@ -474,7 +482,7 @@ async def bouge(ctx: commands.Context):
                                 style=discord.ButtonStyle.primary
                                 )
                     # lambda est pour se souvenir des valeur de nom
-                    bouton.callback = lambda interaction, nom=ru: deplacer_rue_vers_rue(interaction, ctx.author.id, nom)
+                    bouton.callback = lambda interaction, nom=ru: deplacer_rue_vers_rue(interaction, ctx.author.id, position[1], nom)
                     
                     # Ajouter les boutons
                     view.add_item(bouton) 

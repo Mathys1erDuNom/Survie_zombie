@@ -65,7 +65,7 @@ batiments_raccoun_rueB = [Batiment("Ecole",liste_piece_ecole_raccoun), Batiment(
 rues_voisines_rueB= ["RueA"]
 
 
-rues_raccoun = [Rue("RueA", "images/raccoun/RueA/rueA.png", rues_voisines_rueA, listes_actions, listes_evenements, batiments_raccoun_rueA), Rue("RueB", "image", rues_voisines_rueB, listes_actions, listes_evenements, batiments_raccoun_rueB)]
+rues_raccoun = [Rue("RueA", "images/raccoun/RueA/rueA.png", rues_voisines_rueA, listes_actions, listes_evenements, batiments_raccoun_rueA), Rue("RueB", "image/raccoun/RueB/rueB.png", rues_voisines_rueB, listes_actions, listes_evenements, batiments_raccoun_rueB)]
 ville_raccoun = Ville("Raccoun", rues_raccoun, 1)
 
 
