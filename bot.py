@@ -385,12 +385,12 @@ async def bouge(ctx: commands.Context):
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
         modification_localisation_piece(str(id),pie)
         # trouve l'image de la rue
-        adresse = Path(trouve_image_piece(v, r, bat, pie))
-        file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+        #adresse = Path(trouve_image_piece(v, r, bat, pie))
+        #file = discord.File(BASE_DIR / adresse , filename= adresse.name)
         # envoie le message
         await interaction.response.send_message(
                 "Vous allez à " + pie,
-                file=file,
+             #   file=file,
                 ephemeral=True
         )
        
