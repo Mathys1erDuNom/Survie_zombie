@@ -383,7 +383,7 @@ async def bouge(ctx: commands.Context):
 
     # Déplacement Piece vers Piece
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
-        modification_localisation_piece(id,pie)
+        modification_localisation_piece(str(id),pie)
         # trouve l'image de la rue
         adresse = Path(trouve_image_piece(v, r, bat, pie))
         file = discord.File(BASE_DIR / adresse , filename= adresse.name)
