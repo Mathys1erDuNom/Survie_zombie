@@ -181,12 +181,12 @@ def modification_localisation_piece(id_user, vi, bat, piec, ru):
     cur.close()
 
 # modification rue
-def modification_localisation_rue(id_user, r):
+def modification_localisation_rue(id_user, vi, r):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        UPDATE LOCALISATION SET rue=%s WHERE user_id=%s
-        """, (r, id_user,))
+        UPDATE LOCALISATION SET ville=%s, rue=%s, dehors=True WHERE user_id=%s
+        """, (vi, r, id_user,))
     conn.commit()
     cur.close()
 # UPDATE films SET genre = 'Dramatique' WHERE genre = 'Drame';
@@ -376,12 +376,11 @@ async def localisation(ctx: commands.Context):
 
 @bot.command()
 async def bouge(ctx: commands.Context):
-    
     channel = bot.get_channel(CHANNEL_ID)
     view = discord.ui.View()
-
-
+    #///////////////////////////////
     # Déplacement Piece vers Piece
+    #///////////////////////////////
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
         modification_localisation_piece(str(id), v, bat, pie, r)
         # trouve l'image de la rue
@@ -395,18 +394,28 @@ async def bouge(ctx: commands.Context):
                 file=file,
                 ephemeral=True
         )
-       
+    #///////////////////////////////
     # Déplacement Piece vers Rue
-    async def deplacer_piece_vers_rue(interaction, name):
+    #///////////////////////////////
+    async def deplacer_piece_vers_rue(interaction, user_id, ville, rue):
+        modification_localisation_rue(str(user_id),ville, rue)
+        # trouve l'image de la rue
+        adresse = Path(trouve_image_rue(ville, rue))
+        file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+        
+                # envoie le message
         await interaction.response.send_message(
-            "Vous allez à " + name,
-            ephemeral=True
-    )
+                "Vous allez à " + rue,
+                file=file,
+                ephemeral=True
+        )
+    #///////////////////////////////
     # Déplacement Rue vers Rue
+    #///////////////////////////////
     async def deplacer_rue_vers_rue(interaction, user_id, ville, rue):
 
         # modifie la localisation
-        modification_localisation_rue(str(user_id), rue)
+        modification_localisation_rue(str(user_id),ville, rue)
 
         # trouve l'image de la rue
         adresse = Path(trouve_image_rue(ville, rue))
@@ -418,15 +427,13 @@ async def bouge(ctx: commands.Context):
                 file=file,
                 ephemeral=True
         )
-        
+    #///////////////////////////////
     # Déplacement Rue vers Batiment
+    #///////////////////////////////
     async def deplacer_rue_vers_batiment(interaction, ville, rue, name):
         view = discord.ui.View()
-   
         pieces = donne_list_pieces(ville, rue, name)
-      
         # creation bouton
-        
         for y, pie in enumerate(pieces):
                 bouton = discord.ui.Button(
                 label=pie.nom,
@@ -434,11 +441,10 @@ async def bouge(ctx: commands.Context):
                 )
           
                 # lambda est pour se souvenir des valeur de nom
-                bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=position[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+                #bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=position[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
                 
                 # Ajouter les boutons
-                view.add_item(bouton) 
-
+               # view.add_item(bouton) 
         # Embed
         embed = discord.Embed(
                     title="Quel Pièce ?",
@@ -447,12 +453,9 @@ async def bouge(ctx: commands.Context):
             )
         await ctx.send(embed=embed, view=view)
         
-
-  
-
-
-    
+    #///////////////////////////////
     # Déplacement Rue vers Piece
+    #///////////////////////////////
     async def deplacer_rue_vers_piece(interaction, name):
         await interaction.response.send_message(
                 "Vous allez à " + name,
@@ -462,7 +465,9 @@ async def bouge(ctx: commands.Context):
     # Récupère la position
     position = get_localisation(ctx.author.id)
 
-    # Si à l'interieur
+    #///////////////////////////////
+    # Si à l'interieur (donc dans une piece)
+    #///////////////////////////////
     if position[5] == False:
         # Autres pieces
         pieces = donne_list_pieces(position[1], position[4], position[2])
@@ -488,13 +493,14 @@ async def bouge(ctx: commands.Context):
                         style=discord.ButtonStyle.primary
                         )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, nom=ru: deplacer_piece_vers_rue(interaction, nom)
+            bouton.callback = lambda interaction, ville=position[1], rue=position[4]: deplacer_piece_vers_rue(interaction, ctx.author.id, ville, rue)
             
             # Ajouter les boutons
             view.add_item(bouton) 
            
-
+    #///////////////////////////////
     # Si dehors
+    #///////////////////////////////
     else:
         # Les rues disponibles
         rues_voisines = donne_list_rues_voisines(position[1], position[4])
