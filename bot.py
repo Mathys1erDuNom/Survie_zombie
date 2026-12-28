@@ -398,6 +398,8 @@ async def bouge(ctx: commands.Context):
     # Déplacement Piece vers Rue
     #///////////////////////////////
     async def deplacer_piece_vers_rue(interaction, user_id, ville, rue):
+        print("deplacer piece vers rue")
+        print(rue)
         modification_localisation_rue(str(user_id),ville, rue)
         # trouve l'image de la rue
         adresse = Path(trouve_image_rue(ville, rue))
