@@ -168,6 +168,16 @@ def modification_localisation(id_user, bat, piec):
         """, (bat, piec, str(id_user),))
     conn.commit()
     cur.close()
+
+# modification rue
+def modification_localisation_rue(id_user, r):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        UPDATE LOCALISATION SET rue=%s WHERE user_id=%s
+        """, (r, id_user,))
+    conn.commit()
+    cur.close()
 # UPDATE films SET genre = 'Dramatique' WHERE genre = 'Drame';
 #////////////// GET //////////////
 
@@ -375,9 +385,10 @@ async def bouge(ctx: commands.Context):
             ephemeral=True
     )
     # Déplacement Rue vers Rue
-    async def deplacer_rue_vers_rue(interaction, name):
+    async def deplacer_rue_vers_rue(interaction, user_id,  rue):
+        modification_localisation_rue(user_id, rue)
         await interaction.response.send_message(
-                "Vous allez à " + name,
+                "Vous allez à " + rue,
                 ephemeral=True
     )
     # Déplacement Rue vers Batiment
@@ -453,9 +464,6 @@ async def bouge(ctx: commands.Context):
             view.add_item(bouton) 
            
 
-        
-
-
     # Si dehors
     else:
         # Les rues disponibles
@@ -466,7 +474,7 @@ async def bouge(ctx: commands.Context):
                                 style=discord.ButtonStyle.primary
                                 )
                     # lambda est pour se souvenir des valeur de nom
-                    bouton.callback = lambda interaction, nom=ru: deplacer_rue_vers_rue(interaction, nom)
+                    bouton.callback = lambda interaction, nom=ru: deplacer_rue_vers_rue(interaction, ctx.author.id, nom)
                     
                     # Ajouter les boutons
                     view.add_item(bouton) 
