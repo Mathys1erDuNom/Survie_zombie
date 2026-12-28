@@ -47,7 +47,7 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
-    modification_localisation(str("456489148061319179"), "Supermarche", "Rayon")
+    
     await channel.send("Je suis opérationnel")
     
     if not ma_boucle.is_running():
@@ -158,7 +158,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "RueA", True)
+    creation_localisation('456489148061319179', "Raccoun", "Supermarche", "Rayon", "RueB", False)
 
 # modification
 def modification_localisation(id_user, bat, piec):
