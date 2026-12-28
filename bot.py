@@ -158,7 +158,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "RueA", False)
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "RueA", True)
 
 # modification
 def modification_localisation(id_user, bat, piec):
@@ -172,6 +172,7 @@ def modification_localisation(id_user, bat, piec):
 
 # modification piece
 def modification_localisation_piece(id_user, vi, bat, piec, ru):
+    print("modification localisation piece")
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
@@ -382,6 +383,7 @@ async def bouge(ctx: commands.Context):
     # Déplacement Piece vers Piece
     #///////////////////////////////
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
+        
         modification_localisation_piece(str(id), v, bat, pie, r)
         # trouve l'image de la rue
 
