@@ -173,6 +173,10 @@ def modification_localisation(id_user, bat, piec):
 # modification piece
 def modification_localisation_piece(id_user, vi, bat, piec, ru):
     print("modification localisation piece")
+    print(vi)
+    print(bat)
+    print(piec)
+    print(ru)
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
