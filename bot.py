@@ -171,12 +171,12 @@ def modification_localisation(id_user, bat, piec):
     cur.close()
 
 # modification piece
-def modification_localisation_piece(id_user, piec):
+def modification_localisation_piece(id_user, vi, bat, piec, ru):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        UPDATE LOCALISATION SET piece=%s WHERE user_id=%s
-        """, (piec, id_user,))
+        UPDATE LOCALISATION SET ville=%s, batiment=%s, piece=%s, rue=%s WHERE user_id=%s
+        """, (vi, bat, piec, ru, id_user,))
     conn.commit()
     cur.close()
 
@@ -383,7 +383,7 @@ async def bouge(ctx: commands.Context):
 
     # Déplacement Piece vers Piece
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
-        modification_localisation_piece(str(id),pie)
+        modification_localisation_piece(str(id), v, b, pie, r)
         # trouve l'image de la rue
 
         #print (Path(trouve_image_piece(v, r, bat, pie)))
