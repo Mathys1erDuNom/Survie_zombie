@@ -436,8 +436,9 @@ async def bouge(ctx: commands.Context):
                 label=pie.nom,
                 style=discord.ButtonStyle.primary
                 )
+          
                 # lambda est pour se souvenir des valeur de nom
-                bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+                bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=position[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
                 
                 # Ajouter les boutons
                 view.add_item(bouton) 
@@ -477,7 +478,7 @@ async def bouge(ctx: commands.Context):
                     style=discord.ButtonStyle.primary
             )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+            bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=position[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
 
              # Ajouter les boutons
             view.add_item(bouton) 
