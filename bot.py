@@ -432,9 +432,9 @@ async def bouge(ctx: commands.Context):
     #///////////////////////////////
     # Déplacement Rue vers Batiment
     #///////////////////////////////
-    async def deplacer_rue_vers_batiment(interaction, vil, ru, piec):
+    async def deplacer_rue_vers_batiment(interaction, vil, ru, bat):
         view = discord.ui.View()
-        pieces = donne_list_pieces(vil, ru, piec)
+        pieces = donne_list_pieces(vil, ru, bat)
         # creation bouton
         for y, pie in enumerate(pieces):
                 bouton = discord.ui.Button(
@@ -444,7 +444,7 @@ async def bouge(ctx: commands.Context):
           
                 # lambda est pour se souvenir des valeur de nom
                 #
-                bouton.callback = lambda interaction, ville=vil, rue=ru, batiment=position[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+                bouton.callback = lambda interaction, ville=vil, rue=ru, batiment=bat, nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
                 
                 # Ajouter les boutons
                 view.add_item(bouton) 
