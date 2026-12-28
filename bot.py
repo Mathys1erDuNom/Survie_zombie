@@ -383,7 +383,7 @@ async def bouge(ctx: commands.Context):
 
     # Déplacement Piece vers Piece
     async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
-        modification_localisation_piece(str(id), v, b, pie, r)
+        modification_localisation_piece(str(id), v, bat, pie, r)
         # trouve l'image de la rue
 
         #print (Path(trouve_image_piece(v, r, bat, pie)))
