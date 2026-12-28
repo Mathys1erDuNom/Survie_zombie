@@ -386,7 +386,7 @@ async def bouge(ctx: commands.Context):
     )
     # Déplacement Rue vers Rue
     async def deplacer_rue_vers_rue(interaction, user_id,  rue):
-        modification_localisation_rue(user_id, rue)
+        modification_localisation_rue(str(user_id), rue)
         await interaction.response.send_message(
                 "Vous allez à " + rue,
                 ephemeral=True
