@@ -59,8 +59,8 @@ rues_voisines_rueA= ["RueB"]
 
 
 # Rue B
-liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/RueB/Armurerie/Accueil/accueil_armurerie.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/RueB/Armurerie/Reserve/reserve_armurerie.png", listes_actions, listes_evenements )]
-liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/RueB/Mairie/Hall/hall_mairie.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/RueB//Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
+liste_piece_ecole_raccoun = [Piece("Salle de classe","images/raccoun/RueB/Ecole/Classe/classe_ecole.png", listes_actions, listes_evenements ), Piece("Bureau", "images/raccoun/RueB/Ecole/Bureau/bureau_ecole.png", listes_actions, listes_evenements )]
+liste_piece_supermarche_raccoun = [Piece("Rayon", "images/raccoun/RueB/Supermarche/Rayon/rayon_supermarche.png", listes_actions, listes_evenements ), Piece("Bureau","images/raccoun/RueB//Mairie/Bureau/bureau_mairie.png", listes_actions, listes_evenements )]
 batiments_raccoun_rueB = [Batiment("Ecole",liste_piece_ecole_raccoun), Batiment("Supermarche", liste_piece_supermarche_raccoun)]
 rues_voisines_rueB= ["RueA"]
 

@@ -47,6 +47,7 @@ async def on_ready():
         print("Salon introuvable : vérifie CHANNEL_ID")
         return
     creationBDD()
+    modification_localisation(str("456489148061319179"), "Supermarche", "Rayon")
     await channel.send("Je suis opérationnel")
     
     if not ma_boucle.is_running():
