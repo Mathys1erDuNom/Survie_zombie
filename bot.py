@@ -158,7 +158,7 @@ def creationBDD():
     creation_stat()
     creation_table_localisation()
     #Temporaire
-    creation_localisation('456489148061319179', "Raccoun", "Supermarche", "Rayon", "RueB", False)
+    creation_localisation('456489148061319179', "Raccoun", "Mairie", "Hall", "RueA", False)
 
 # modification
 def modification_localisation(id_user, bat, piec):
@@ -167,6 +167,16 @@ def modification_localisation(id_user, bat, piec):
     cur.execute("""
         UPDATE LOCALISATION SET batiment = %s, piece=%s WHERE user_id=%s
         """, (bat, piec, str(id_user),))
+    conn.commit()
+    cur.close()
+
+# modification piece
+def modification_localisation_piece(id_user, piec):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        UPDATE LOCALISATION SET piece=%s WHERE user_id=%s
+        """, (piec, id_user,))
     conn.commit()
     cur.close()
 
@@ -372,11 +382,18 @@ async def bouge(ctx: commands.Context):
 
 
     # Déplacement Piece vers Piece
-    async def deplacer_piece_vers_piece(interaction, name):
+    async def deplacer_piece_vers_piece(interaction, id, v, r, bat, pie):
+        modification_localisation_piece(id,pie)
+        # trouve l'image de la rue
+        adresse = Path(trouve_image_piece(v, r, bat, pie))
+        file = discord.File(BASE_DIR / adresse , filename= adresse.name)
+        # envoie le message
         await interaction.response.send_message(
-            "Vous allez à " + name,
-            ephemeral=True
-    )
+                "Vous allez à " + pie,
+                file=file,
+                ephemeral=True
+        )
+       
     # Déplacement Piece vers Rue
     async def deplacer_piece_vers_rue(interaction, name):
         await interaction.response.send_message(
@@ -414,7 +431,8 @@ async def bouge(ctx: commands.Context):
                 style=discord.ButtonStyle.primary
                 )
                 # lambda est pour se souvenir des valeur de nom
-                bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
+                bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
+                
                 # Ajouter les boutons
                 view.add_item(bouton) 
 
@@ -453,7 +471,7 @@ async def bouge(ctx: commands.Context):
                     style=discord.ButtonStyle.primary
             )
             # lambda est pour se souvenir des valeur de nom
-            bouton.callback = lambda interaction, nom=pie.nom: deplacer_piece_vers_piece(interaction, nom)
+            bouton.callback = lambda interaction, ville=position[1], rue=position[4], batiment=[2], nom=pie.nom: deplacer_piece_vers_piece(interaction, ctx.author.id, ville, rue, batiment, nom)
 
              # Ajouter les boutons
             view.add_item(bouton) 
